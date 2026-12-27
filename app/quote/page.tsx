@@ -48,7 +48,7 @@ export default function QuotePage() {
    ───────────────────────────────────────────────────────────── */
 function QuoteFallback() {
   return (
-    <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-16 lg:pb-20 px-6 lg:px-8 overflow-hidden">
+    <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-16 lg:pb-20 px-6 lg:px-8 xl:px-12 overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -57,7 +57,7 @@ function QuoteFallback() {
             'radial-gradient(ellipse 900px 600px at 75% 25%, rgba(194,112,46,0.18) 0%, transparent 55%)',
         }}
       />
-      <div className="relative max-w-5xl mx-auto">
+      <div className="relative max-w-site mx-auto">
         <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
           Instant Quote
         </p>

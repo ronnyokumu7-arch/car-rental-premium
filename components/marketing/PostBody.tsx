@@ -8,7 +8,7 @@ import Link from 'next/link';
    paragraphs, **bold**, *italic*, [links](url)).
 
    Layout:
-     • Parent section provides `max-w-7xl mx-auto px-8`
+     • Parent section provides `max-w-site mx-auto px-8`
      • Body centers its own `max-w-3xl` reading column inside
      • Everything below uses the site palette (obsidian / copper)
    ───────────────────────────────────────────────────────────── */

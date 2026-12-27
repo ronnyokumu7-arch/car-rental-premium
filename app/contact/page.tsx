@@ -38,7 +38,7 @@ export default function ContactPage() {
       {/* ══════════════════════════════════════════════════════
           HERO
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient lighting */}
         <div
@@ -67,7 +67,7 @@ export default function ContactPage() {
           className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
         />
 
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-site mx-auto">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
             Get in Touch
           </p>
@@ -89,8 +89,8 @@ export default function ContactPage() {
       {/* ══════════════════════════════════════════════════════
           FORM + INFO
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background py-16 lg:py-24 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background py-16 lg:py-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
 
             {/* Form (60%) */}
@@ -117,8 +117,8 @@ export default function ContactPage() {
       {/* ══════════════════════════════════════════════════════
           MAP + ADDRESS
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pb-16 lg:pb-24 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
 
             {/* Left column — address + CTA */}
@@ -210,7 +210,7 @@ export default function ContactPage() {
       {/* ══════════════════════════════════════════════════════
           CALL NOW STRIP
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 py-20 lg:py-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 py-20 lg:py-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient copper glow centered */}
         <div

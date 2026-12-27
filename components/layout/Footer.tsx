@@ -49,7 +49,7 @@ export function Footer() {
       {/* Copper top hairline */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/30 to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative max-w-site-padded mx-auto px-6 lg:px-8 xl:px-12">
 
         {/* ══════════════════════════════════════════════════
             TOP — Brand statement + dual CTA cluster

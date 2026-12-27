@@ -310,7 +310,7 @@ export function QuoteWizard() {
       {/* ═══════════════════════════════════════════
           HERO
           ═══════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-16 lg:pb-20 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-16 lg:pb-20 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         <div
           aria-hidden="true"
@@ -335,7 +335,7 @@ export function QuoteWizard() {
           className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
         />
 
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-site mx-auto">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
             Instant Quote
           </p>
@@ -357,9 +357,9 @@ export function QuoteWizard() {
           ═══════════════════════════════════════════ */}
       <section
         ref={wizardRef}
-        className="bg-background py-12 lg:py-16 px-6 lg:px-8 pb-40 lg:pb-44"
+        className="bg-background py-12 lg:py-16 px-6 lg:px-8 xl:px-12 pb-40 lg:pb-44"
       >
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-site mx-auto">
 
           <ProgressBar
             steps={visibleSteps}
@@ -481,7 +481,7 @@ export function QuoteWizard() {
         "
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-4 flex items-center justify-between gap-3 sm:gap-4">
+        <div className="max-w-site-padded mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-3 lg:py-4 flex items-center justify-between gap-3 sm:gap-4">
 
           {/* Back */}
           <button
@@ -733,7 +733,7 @@ function QuoteSuccess({
   delivery: QuoteDeliveryMethod;
 }) {
   return (
-    <section className="relative bg-obsidian-950 min-h-screen flex items-center justify-center py-24 px-6 lg:px-8 overflow-hidden">
+    <section className="relative bg-obsidian-950 min-h-screen flex items-center justify-center py-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"

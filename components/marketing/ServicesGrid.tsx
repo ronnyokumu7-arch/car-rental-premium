@@ -69,8 +69,8 @@ const STEPS = [
 
 export function ServicesGrid() {
   return (
-    <section className="relative bg-background py-20 lg:py-28 px-6 lg:px-8 overflow-hidden">
-      <div className="relative max-w-7xl mx-auto">
+    <section className="relative bg-background py-20 lg:py-28 px-6 lg:px-8 xl:px-12 overflow-hidden">
+      <div className="relative max-w-site mx-auto">
 
         {/* ═══════════════════════════════════════════
             HEADER

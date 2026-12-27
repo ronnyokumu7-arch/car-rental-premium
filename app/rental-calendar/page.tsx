@@ -38,7 +38,7 @@ export default function RentalCalendarPage() {
       {/* ══════════════════════════════════════════════════════
           HERO
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient lighting */}
         <div
@@ -89,7 +89,7 @@ export default function RentalCalendarPage() {
       {/* ══════════════════════════════════════════════════════
           COMING SOON CARD
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background py-16 lg:py-24 px-6 lg:px-8">
+      <section className="bg-background py-16 lg:py-24 px-6 lg:px-8 xl:px-12">
         <div className="max-w-3xl mx-auto">
           <div className="relative bg-surface border border-border rounded-2xl p-8 lg:p-12 overflow-hidden">
 
@@ -196,7 +196,7 @@ export default function RentalCalendarPage() {
       {/* ══════════════════════════════════════════════════════
           CALL STRIP
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 py-20 lg:py-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 py-20 lg:py-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient copper glow */}
         <div

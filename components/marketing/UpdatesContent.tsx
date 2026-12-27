@@ -38,7 +38,7 @@ export function UpdatesContent() {
       {/* ═══════════════════════════════════════════════════
           HERO
           ═══════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient lighting */}
         <div
@@ -67,7 +67,7 @@ export function UpdatesContent() {
           className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
         />
 
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-site mx-auto">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
             Updates
           </p>
@@ -87,8 +87,8 @@ export function UpdatesContent() {
       {/* ═══════════════════════════════════════════════════
           CATEGORY FILTER + GRID
           ═══════════════════════════════════════════════════ */}
-      <section className="bg-background pt-12 lg:pt-16 pb-24 lg:pb-32 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pt-12 lg:pt-16 pb-24 lg:pb-32 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
 
           {/* ── Filter bar ── */}
           <motion.div

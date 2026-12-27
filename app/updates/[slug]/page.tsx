@@ -77,7 +77,7 @@ export default function PostPage({ params }: PageProps) {
       {/* ══════════════════════════════════════════════════════
           HERO
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-28 lg:pt-36 pb-20 lg:pb-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-28 lg:pt-36 pb-20 lg:pb-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         <div
           aria-hidden="true"
@@ -182,7 +182,7 @@ export default function PostPage({ params }: PageProps) {
           ARTICLE BODY
           ══════════════════════════════════════════════════════ */}
 <article className="bg-background py-16 lg:py-24 px-6 lg:px-8">
-  <div className="max-w-7xl mx-auto">
+  <div className="max-w-site mx-auto">
     {post.content ? (
       <PostBody content={post.content} />
     ) : (
@@ -227,8 +227,8 @@ export default function PostPage({ params }: PageProps) {
       {/* ══════════════════════════════════════════════════════
           AUTHOR BLOCK
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pb-16 lg:pb-24 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
           <div className="pt-12 border-t border-border">
             <div className="flex items-start gap-5">
               <div className="shrink-0 w-16 h-16 rounded-full bg-obsidian-950 flex items-center justify-center text-white font-display text-xl tracking-[-0.01em]">
@@ -264,7 +264,7 @@ export default function PostPage({ params }: PageProps) {
           Desktop: CompactPostCard grid (3-column)
           ══════════════════════════════════════════════════════ */}
       {relatedPosts.length > 0 && (
-        <section className="relative bg-obsidian-950 py-20 lg:py-24 px-6 lg:px-8 overflow-hidden">
+        <section className="relative bg-obsidian-950 py-20 lg:py-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
           <div
             aria-hidden="true"
@@ -281,7 +281,7 @@ export default function PostPage({ params }: PageProps) {
             className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
           />
 
-          <div className="relative max-w-7xl mx-auto">
+          <div className="relative max-w-site mx-auto">
 
             {/* Header */}
             <div className="flex items-end justify-between gap-6 mb-12">

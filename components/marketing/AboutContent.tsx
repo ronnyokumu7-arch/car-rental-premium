@@ -47,7 +47,7 @@ export function AboutContent() {
       {/* ══════════════════════════════════════════════════════
           SECTION 1 — Hero
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-24 lg:pb-32 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-24 lg:pb-32 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient lighting */}
         <div
@@ -76,7 +76,7 @@ export function AboutContent() {
           className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
         />
 
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-site mx-auto">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
             About Royride
           </p>
@@ -99,8 +99,8 @@ export function AboutContent() {
       {/* ══════════════════════════════════════════════════════
           SECTION 2 — Our Story
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
             {/* Left — sticky headline */}
@@ -171,7 +171,7 @@ export function AboutContent() {
       {/* ══════════════════════════════════════════════════════
           SECTION 3 — Mission
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 py-24 lg:py-32 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 py-24 lg:py-32 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient copper glow centered */}
         <div
@@ -223,8 +223,8 @@ export function AboutContent() {
       {/* ══════════════════════════════════════════════════════
           SECTION 4 — What Sets Us Apart
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
 
           {/* Header */}
           <motion.div
@@ -281,8 +281,8 @@ export function AboutContent() {
           SECTION 5 — Our Standards
           What actually happens between hires.
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pt-8 lg:pt-12 pb-20 lg:pb-28 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pt-8 lg:pt-12 pb-20 lg:pb-28 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
 
           {/* Sunken panel — visually distinct from section 4 */}
           <div className="relative bg-surface-sunken border border-border rounded-2xl p-8 lg:p-14 overflow-hidden">
@@ -363,8 +363,8 @@ export function AboutContent() {
       {/* ══════════════════════════════════════════════════════
           SECTION 6 — By the Numbers
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pt-8 lg:pt-12 pb-20 lg:pb-28 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pt-8 lg:pt-12 pb-20 lg:pb-28 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -409,8 +409,8 @@ export function AboutContent() {
       {/* ══════════════════════════════════════════════════════
           SECTION 7 — Where to Find Us (handshake close)
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background pb-24 lg:pb-32 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background pb-24 lg:pb-32 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
           <div className="relative bg-surface border border-border rounded-2xl p-8 lg:p-14 overflow-hidden">
 
             {/* Ambient glow */}

@@ -127,7 +127,7 @@ export function Navbar() {
           ${shouldHide ? '-translate-y-full' : 'translate-y-0'}
         `}
       >
-        <nav className="relative z-50 max-w-7xl mx-auto px-6 lg:px-8">
+        <nav className="relative z-50 max-w-site-padded mx-auto px-6 lg:px-8 xl:px-12">
           <div
             className={`flex items-center justify-between transition-all duration-500 ease-lux ${
               scrolled ? 'h-[68px]' : 'h-20'

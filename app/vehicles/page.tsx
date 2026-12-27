@@ -44,7 +44,7 @@ export default function VehiclesPage() {
       {/* ══════════════════════════════════════════════════════
           HERO
           ══════════════════════════════════════════════════════ */}
-      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-obsidian-950 pt-32 lg:pt-40 pb-20 lg:pb-24 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
         {/* Ambient lighting */}
         <div
@@ -73,7 +73,7 @@ export default function VehiclesPage() {
           className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
         />
 
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-site mx-auto">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
             Our Fleet
           </p>
@@ -96,8 +96,8 @@ export default function VehiclesPage() {
       {/* ══════════════════════════════════════════════════════
           GRID + FILTERS
           ══════════════════════════════════════════════════════ */}
-      <section className="bg-background py-16 lg:py-24 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-background py-16 lg:py-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto">
           <Suspense fallback={<GridSkeleton />}>
             <VehicleGrid />
           </Suspense>
@@ -157,7 +157,7 @@ function GridSkeleton() {
       </div>
 
       {/* Grid of vehicle card skeletons */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 lg:gap-8">
         {[0, 1, 2].map((i) => (
           <div
             key={i}

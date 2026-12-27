@@ -25,7 +25,7 @@ const BENEFITS = [
 
 export function AirportTransferBand() {
   return (
-    <section className="relative bg-obsidian-950 py-20 lg:py-28 px-6 lg:px-8 overflow-hidden">
+    <section className="relative bg-obsidian-950 py-20 lg:py-28 px-6 lg:px-8 xl:px-12 overflow-hidden">
 
       {/* ── Ambient lighting ── */}
       <div
@@ -58,7 +58,7 @@ export function AirportTransferBand() {
         className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
       />
 
-      <div className="relative max-w-6xl mx-auto">
+      <div className="relative max-w-site mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
           {/* ═══════════════════════════════════════════

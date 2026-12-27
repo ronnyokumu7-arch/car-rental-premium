@@ -25,13 +25,13 @@ const ITEMS = [
 
 export function TrustBar() {
   return (
-    <section className="bg-background border-b border-border py-8 lg:py-10 px-6 lg:px-8">
+    <section className="bg-background border-b border-border py-8 lg:py-10 px-6 lg:px-8 xl:px-12">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-8 lg:gap-x-16 gap-y-4"
+        className="max-w-site mx-auto flex flex-wrap items-center justify-center gap-x-8 lg:gap-x-16 gap-y-4"
       >
         {ITEMS.map((item, i) => (
           <div key={item.label} className="flex items-center gap-4">

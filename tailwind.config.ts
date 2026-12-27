@@ -9,6 +9,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      /* One page width for the whole site: nav, every section and the footer line up. */
+      maxWidth: {
+        site: '110rem', // 1760px
+        // For boxes that carry their own side padding (nav, footer): 1760px + 2 × 3rem, so their content lines up with the sections.
+        'site-padded': '116rem',
+      },
       colors: {
         /* ───────── Brand: Obsidian (near-black, warm-cool neutral) ───────── */
         obsidian: {

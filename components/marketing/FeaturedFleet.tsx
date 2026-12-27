@@ -72,8 +72,8 @@ export function FeaturedFleet() {
   }, []);
 
   return (
-    <section className="relative bg-background pt-8 lg:pt-12 pb-16 lg:pb-24 px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative bg-background pt-8 lg:pt-12 pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
+      <div className="max-w-site mx-auto">
 
         {/* ═══════════════════════════════════════════
             Section header

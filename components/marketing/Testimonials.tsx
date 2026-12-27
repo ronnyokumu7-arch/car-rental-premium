@@ -76,8 +76,8 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section className="relative bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8">
-      <div className="relative max-w-7xl mx-auto">
+    <section className="relative bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
+      <div className="relative max-w-site mx-auto">
 
         {/* ═══ Section header ═══ */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 lg:mb-16">
