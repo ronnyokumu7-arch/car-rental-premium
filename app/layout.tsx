@@ -104,10 +104,6 @@ export const metadata: Metadata = {
     description:
       'Concierge service, airport transfers, and a curated fleet of luxury vehicles — delivered anywhere in Kenya.',
   },
-  icons: {
-    icon: '/icon',
-    apple: '/apple-icon',
-  },
   verification: {
     // google: 'your-verification-code-here',
   },

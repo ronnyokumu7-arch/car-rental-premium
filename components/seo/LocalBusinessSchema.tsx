@@ -27,7 +27,7 @@ export function LocalBusinessSchema() {
     name: BRAND.fullName,
     alternateName: BRAND.name,
     url: SITE_URL,
-    logo: `${SITE_URL}/icon`,
+    logo: `${SITE_URL}/images/brand/royride-mark.png`,
     image: `${SITE_URL}/opengraph-image`,
     description: BRAND.description,
 
