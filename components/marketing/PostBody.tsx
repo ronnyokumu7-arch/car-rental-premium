@@ -8,8 +8,8 @@ import Link from 'next/link';
    paragraphs, **bold**, *italic*, [links](url)).
 
    Layout:
-     • Parent section provides `max-w-site mx-auto px-8`
-     • Body centers its own `max-w-3xl` reading column inside
+     • Parent grid places it beside the sidebar (desktop)
+     • Body keeps a `max-w-3xl` reading column, centred in its grid column
      • Everything below uses the site palette (obsidian / copper)
    ───────────────────────────────────────────────────────────── */
 
@@ -21,7 +21,7 @@ export function PostBody({ content }: PostBodyProps) {
   const blocks = content.split(/\n\n+/);
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className="max-w-3xl mx-auto">
 
       {blocks.map((block, i) => {
         const trimmed = block.trim();

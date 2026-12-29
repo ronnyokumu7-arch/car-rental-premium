@@ -9,6 +9,7 @@ import {
   formatDateLong,
 } from '../../../lib/posts';
 import { PostBody } from '../../../components/marketing/PostBody';
+import { PostDetailsRail, PostSidebar } from '../../../components/marketing/PostSidebar';
 import { CompactPostCard } from '../../../components/marketing/CompactPostCard';
 import { UpdateIndex } from '../../../components/marketing/UpdateIndex';
 import { FinalCTA } from '../../../components/marketing/FinalCTA';
@@ -112,7 +113,7 @@ export default function PostPage({ params }: PageProps) {
           className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/30 to-transparent"
         />
 
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-site mx-auto">
 
           <Link
             href="/updates"
@@ -132,7 +133,7 @@ export default function PostPage({ params }: PageProps) {
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-white leading-[1.05] tracking-[-0.025em] mb-8 max-w-4xl">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-white leading-[1.05] tracking-[-0.025em] mb-8 max-w-5xl">
             {post.title}
           </h1>
 
@@ -181,11 +182,14 @@ export default function PostPage({ params }: PageProps) {
       {/* ══════════════════════════════════════════════════════
           ARTICLE BODY
           ══════════════════════════════════════════════════════ */}
-<article className="bg-background py-16 lg:py-24 px-6 lg:px-8">
-  <div className="max-w-site mx-auto">
-    {post.content ? (
-      <PostBody content={post.content} />
-    ) : (
+      {/* xl: details | article | booking. lg: article | booking. Phones: article only. */}
+      <article className="bg-background py-16 lg:py-24 px-6 lg:px-8 xl:px-12">
+        <div className="max-w-site mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[260px_minmax(0,1fr)_340px] 2xl:grid-cols-[300px_minmax(0,1fr)_380px] gap-12 xl:gap-16 items-start">
+          <PostDetailsRail post={post} />
+          <div className="min-w-0">
+          {post.content ? (
+            <PostBody content={post.content} />
+          ) : (
             <div className="text-center py-16">
               <p className="font-display text-2xl lg:text-3xl text-ink mb-3 tracking-[-0.01em]">
                 Full story coming soon.
@@ -221,6 +225,8 @@ export default function PostPage({ params }: PageProps) {
               </Link>
             </div>
           )}
+          </div>
+          <PostSidebar post={post} related={relatedPosts} />
         </div>
       </article>
 
