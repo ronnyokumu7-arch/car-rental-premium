@@ -79,6 +79,7 @@ const config: Config = {
       fontFamily: {
         display: ['var(--font-playfair)', 'Georgia', 'serif'],
         sans:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        wordmark:['var(--font-wordmark)', 'system-ui', 'sans-serif'],
         mono:    ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
 

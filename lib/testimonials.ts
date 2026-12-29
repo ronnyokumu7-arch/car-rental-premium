@@ -120,9 +120,9 @@ export const TRUST_STATS = {
   /** Google review average — displayed with a star icon */
   rating: '4.9',
   /** Total Google reviews at time of last sync */
-  reviewCount: '120',
+  reviewCount: '133',
   /** Total customer interactions (bookings + enquiries) since founding */
-  customerInteractions: '1,055',
+  customerInteractions: '1,147',
   /** Year operations began — used in "Since 20XX" copy */
   founded: '2019',
   /** Human-readable "years in business" — computed at render time */

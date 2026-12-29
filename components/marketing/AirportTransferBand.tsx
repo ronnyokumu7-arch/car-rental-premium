@@ -1,19 +1,21 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Check, ArrowRight, Plane } from 'lucide-react';
+import jkiaPickup from '../../public/images/clients/jkia-pickup.jpg';
 
 /* ─────────────────────────────────────────────────────────────
    AIRPORT TRANSFER BAND
-   Dedicated homepage section for the airport transfer service.
+   A real Royride pickup at JKIA (the clients' own photo) melts into
+   the dark section, the same way the hero photo does.
 
-   Structure:
-     • Left:  headline + benefits list
-     • Right: pricing card with "starting from" and CTA
-
-   Design language: obsidian surface, copper accents.
-   Same family as FinalCTA and Testimonials.
+     • Phones:   the whole photo on top, fading down into the words
+     • Computer: words on the left; the whole photo (never cropped, so
+                 nobody is cut off) sits on the right and fades into the
+                 dark on its left, top and bottom edges
+   The price sits in a slim glass strip under the benefits.
    ───────────────────────────────────────────────────────────── */
 
 const BENEFITS = [
@@ -23,156 +25,104 @@ const BENEFITS = [
   'Direct drop-off to hotel or residence',
 ] as const;
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function AirportTransferBand() {
   return (
-    <section className="relative bg-obsidian-950 py-20 lg:py-28 px-6 lg:px-8 xl:px-12 overflow-hidden">
+    <section className="relative bg-obsidian-950 overflow-hidden">
+      {/* ── The photo ── */}
+      <div className="relative aspect-[1360/764] lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[66%]">
+        <Image
+          src={jkiaPickup}
+          alt="A Royride driver meeting guests with their car at JKIA"
+          fill
+          placeholder="blur"
+          sizes="(min-width: 1024px) 66vw, 100vw"
+          className="object-cover saturate-[0.92]"
+        />
+        {/* Melt into the section: the bottom on phones; left, top and bottom on computers */}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/25 via-[45%] to-obsidian-950/10 lg:hidden" />
+        <div aria-hidden="true" className="absolute inset-0 hidden lg:block bg-gradient-to-r from-obsidian-950 via-obsidian-950/30 via-[22%] to-transparent to-[40%]" />
+        <div aria-hidden="true" className="absolute inset-0 hidden lg:block bg-gradient-to-b from-obsidian-950 to-transparent to-[18%]" />
+        <div aria-hidden="true" className="absolute inset-0 hidden lg:block bg-gradient-to-t from-obsidian-950 to-transparent to-[18%]" />
 
-      {/* ── Ambient lighting ── */}
+        {/* Caption: a real pickup, not stock */}
+        <p className="absolute right-4 top-4 lg:right-8 lg:top-auto lg:bottom-[20%] inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-obsidian-950/60 backdrop-blur-md border border-white/10 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">
+          <span className="w-1.5 h-1.5 rounded-full bg-copper-400" aria-hidden="true" />
+          A Royride pickup at JKIA
+        </p>
+      </div>
+
+      {/* Ambient warmth + grain, over photo and words alike */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 900px 600px at 75% 30%, rgb(var(--accent-500) / 0.16) 0%, transparent 55%)',
+            'radial-gradient(ellipse 800px 600px at 0% 100%, rgb(var(--accent-500) / 0.12) 0%, transparent 60%)',
         }}
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 700px 500px at 5% 100%, rgba(63,63,70,0.30) 0%, transparent 60%)',
-        }}
-      />
-
-      {/* Grain */}
       <div className="grain-overlay absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none" />
+      <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent" />
+      <div aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent" />
 
-      {/* Copper top + bottom hairlines */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
-      />
-
-      <div className="relative max-w-site mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-          {/* ═══════════════════════════════════════════
-              LEFT — Content
-              ═══════════════════════════════════════════ */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
-            {/* Eyebrow with plane icon */}
-            <div className="inline-flex items-center gap-2.5 mb-6">
-              <span className="flex items-center justify-center w-6 h-6 rounded-full bg-copper-500/[0.12] border border-copper-500/25">
-                <Plane size={12} strokeWidth={2.5} className="text-copper-300" />
-              </span>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400">
-                Airport Transfers
-              </p>
-            </div>
-
-            {/* Headline */}
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-[-0.02em] mb-6 max-w-2xl">
-              Landing at{' '}
-              <span className="font-light text-copper-200">JKIA?</span>
-            </h2>
-
-            {/* Subhead */}
-            <p className="text-base lg:text-lg text-white/65 leading-relaxed font-light mb-8 max-w-xl">
-              Your chauffeur meets you on arrival, helps with the baggage,
-              and drives you straight to your hotel, residence, or office.
+      {/* ── The words ── */}
+      <div className="relative max-w-site mx-auto px-6 lg:px-8 xl:px-12 -mt-10 pb-20 sm:-mt-16 lg:mt-0 lg:py-32">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="lg:max-w-[36%]"
+        >
+          <div className="inline-flex items-center gap-2.5 mb-6">
+            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-copper-500/[0.12] border border-copper-500/25">
+              <Plane size={12} strokeWidth={2.5} className="text-copper-300" />
+            </span>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400">
+              Airport Transfers
             </p>
+          </div>
 
-            {/* Benefits */}
-            <ul className="space-y-3.5">
-              {BENEFITS.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-white/75 text-sm lg:text-base"
-                >
-                  <Check
-                    size={14}
-                    strokeWidth={3}
-                    className="text-copper-400 shrink-0 mt-1"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-[-0.02em] mb-6">
+            Landing at{' '}
+            <span className="font-light text-copper-200">JKIA?</span>
+          </h2>
 
-          {/* ═══════════════════════════════════════════
-              RIGHT — Pricing card
-              ═══════════════════════════════════════════ */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{
-              duration: 0.6,
-              delay: 0.15,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="lg:col-span-5 relative"
-          >
-            {/* Ambient copper glow behind the card */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-6 pointer-events-none"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgb(var(--accent-500) / 0.16) 0%, transparent 70%)',
-              }}
-            />
+          <p className="text-base lg:text-lg text-white/65 leading-relaxed font-light mb-8 max-w-xl">
+            Your chauffeur meets you on arrival, helps with the baggage,
+            and drives you straight to your hotel, residence, or office.
+          </p>
 
-            <div className="relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.10] rounded-2xl p-8 lg:p-10 overflow-hidden max-sm:-mx-4 max-sm:px-[15px]">
-              {/* Copper top hairline inside card */}
-              <div
-                aria-hidden="true"
-                className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/40 to-transparent"
-              />
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-3.5 mb-10">
+            {BENEFITS.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-white/75 text-sm lg:text-[15px]">
+                <Check size={14} strokeWidth={3} className="text-copper-400 shrink-0 mt-1" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
 
-              {/* Label */}
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-5">
-                Starting From
+          {/* Price strip */}
+          <div className="relative flex flex-col sm:flex-row sm:items-center lg:flex-col lg:items-stretch xl:flex-row xl:items-center gap-6 p-6 lg:p-7 rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/[0.10] overflow-hidden max-sm:-mx-4 max-sm:px-[15px]">
+            <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/40 to-transparent" />
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-400 mb-2">
+                Starting from
               </p>
-
-              {/* Price */}
-              <p className="font-display text-5xl lg:text-6xl text-white leading-none mb-4 tabular-nums tracking-[-0.02em]">
+              <p className="font-display text-4xl lg:text-5xl text-white leading-none tabular-nums tracking-[-0.02em] mb-2">
                 USD 50
               </p>
-
-              {/* Description */}
-              <p className="text-white/55 text-sm leading-relaxed mb-8 font-light">
-                JKIA to any hotel or residence within Nairobi. VIP and
-                group transfers available on request.
+              <p className="text-white/55 text-[13px] leading-relaxed font-light">
+                JKIA to any hotel or residence in Nairobi. VIP and group transfers on request.
               </p>
-
-              {/* CTA */}
-              <Link
-                href="/quote?service=airport-transfer"
-                className="btn btn-primary btn-block group"
-              >
-                Schedule a Transfer
-                <ArrowRight
-                  size={14}
-                  strokeWidth={2.5}
-                  className="btn-arrow btn-arrow-right"
-                />
-              </Link>
             </div>
-          </motion.div>
-        </div>
+            <Link href="/quote?service=airport-transfer" className="btn btn-primary max-sm:w-full sm:ml-auto lg:ml-0 xl:ml-auto shrink-0">
+              Schedule a Transfer
+              <ArrowRight size={14} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
+            </Link>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, Inter } from 'next/font/google';
+import { Playfair_Display, Inter, Figtree } from 'next/font/google';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { FloatingWidgets } from '../components/layout/FloatingWidgets';
@@ -28,6 +28,19 @@ const inter = Inter({
   display: 'swap',
   preload: true,
   fallback: ['system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+  adjustFontFallback: true,
+});
+
+/* The text logo (components/ui/Wordmark.tsx). The real logo is Proxima
+   Nova, a paid font; Figtree is its closest free twin. latin-ext carries
+   the dotless ı the wordmark puts its ring above. */
+const wordmark = Figtree({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['700'],
+  variable: '--font-wordmark',
+  display: 'swap',
+  preload: true,
+  fallback: ['system-ui', 'Segoe UI', 'sans-serif'],
   adjustFontFallback: true,
 });
 
@@ -142,7 +155,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${wordmark.variable}`}
       suppressHydrationWarning
     >
       <head>

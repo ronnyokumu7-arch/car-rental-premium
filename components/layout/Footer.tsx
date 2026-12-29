@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Wordmark } from '../ui/Wordmark';
 import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '../../lib/constants';
 import { CONTACT } from '../../lib/contact';
@@ -60,10 +61,8 @@ export function Footer() {
             {/* Left — Brand lockup + statement */}
             <div className="lg:col-span-6">
               <Link href="/" className="inline-flex flex-col leading-none group">
-                <span className="font-display text-3xl lg:text-4xl tracking-[0.3em] text-white transition-colors duration-500 group-hover:text-copper-200">
-                  {BRAND.name}
-                </span>
-                <span className="text-[9px] uppercase tracking-[0.32em] text-white/40 mt-2 transition-colors duration-500 group-hover:text-white/60">
+                <Wordmark className="text-[40px] lg:text-[52px]" />
+                <span className="text-[9px] uppercase tracking-[0.32em] text-white/40 mt-3 transition-colors duration-500 group-hover:text-white/60">
                   Self-Drive &amp; Chauffeur Hire
                 </span>
               </Link>
@@ -247,7 +246,7 @@ export function Footer() {
                   'radial-gradient(ellipse at center, rgb(var(--accent-500) / 0.7) 0%, transparent 60%)',
               }}
             />
-            <span className="relative font-display text-4xl lg:text-7xl tracking-[0.12em] text-white/[0.10] group-hover:text-copper-300/50 transition-colors duration-700 ease-lux">
+            <span className="relative font-wordmark font-bold text-4xl lg:text-7xl tracking-[-0.03em] text-white/[0.10] group-hover:text-copper-300/50 transition-colors duration-700 ease-lux">
               royride.com
             </span>
           </Link>

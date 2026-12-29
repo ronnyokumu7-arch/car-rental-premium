@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
+import { Wordmark } from '../ui/Wordmark';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '@/lib/constants';
@@ -139,10 +140,8 @@ export function Navbar() {
               className="group flex flex-col leading-none"
               aria-label={`${BRAND.name} — Home`}
             >
-              <span className="font-display text-2xl tracking-[0.3em] font-normal text-white transition-colors duration-300 group-hover:text-copper-300">
-                {BRAND.name}
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.3em] text-white/50 mt-1 transition-colors duration-300 group-hover:text-white/70">
+              <Wordmark className="text-[30px]" />
+              <span className="text-[9px] uppercase tracking-[0.3em] text-white/50 mt-1.5 transition-colors duration-300 group-hover:text-white/70">
                 Self-drive &amp; chauffeur hire
               </span>
             </Link>

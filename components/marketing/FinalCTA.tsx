@@ -1,10 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle, Key, UserCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BRAND } from '../../lib/constants';
 import { CONTACT } from '../../lib/contact';
+import tsavoGate from '../../public/images/clients/tsavo-gate.jpg';
 
 /* ─────────────────────────────────────────────────────────────
    FINAL CTA — "The Two Desks"
@@ -16,6 +18,10 @@ import { CONTACT } from '../../lib/contact';
      3. Concierge line — "or simply call" with number at scale
 
    No brand strip. By the time they're here, they know the fleet.
+
+   It opens with real Royride guests at the Tsavo East gate (their own
+   photo). The photo melts down into the dark and the headline rises
+   into the melt, so the picture becomes the section's background.
    ───────────────────────────────────────────────────────────── */
 
 const PATHS = [
@@ -46,6 +52,27 @@ const PATHS = [
 export function FinalCTA() {
   return (
     <section className="relative bg-obsidian-950 overflow-hidden">
+
+      {/* ═══════════════════════════════════════════
+          Real guests at Tsavo East — melts into the dark
+          ═══════════════════════════════════════════ */}
+      <div className="relative h-[400px] sm:h-[520px] lg:h-[660px]">
+        <Image
+          src={tsavoGate}
+          alt="Royride guests with their Land Cruiser Prado at the Tsavo East National Park gate"
+          fill
+          placeholder="blur"
+          sizes="100vw"
+          className="object-cover object-[60%_62%] sm:object-[50%_62%] saturate-[0.9] contrast-[1.04]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-obsidian-950/55 via-transparent via-[28%] to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-obsidian-950 via-obsidian-950/80 via-[38%] to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_50%,rgb(7_7_8/0.5)_100%)]" />
+        <p className="absolute right-6 top-6 lg:right-10 lg:top-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-obsidian-950/55 backdrop-blur-md border border-white/10 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">
+          <span className="w-1.5 h-1.5 rounded-full bg-copper-400" aria-hidden="true" />
+          Royride guests at Tsavo East
+        </p>
+      </div>
 
       {/* ═══════════════════════════════════════════
           Ambient lighting
@@ -79,7 +106,7 @@ export function FinalCTA() {
       {/* ═══════════════════════════════════════════
           CONTENT
           ═══════════════════════════════════════════ */}
-      <div className="relative max-w-6xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+      <div className="relative max-w-6xl mx-auto px-6 lg:px-8 -mt-28 sm:-mt-36 lg:-mt-48 pb-24 lg:pb-32">
 
         {/* ── Headline block ── */}
         <motion.div
