@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { CreditCard, MessageCircle, Phone, Star, CarFront, CalendarCheck } from 'lucide-react';
-import { CarRequestForm } from '../booking/CarRequestForm';
+import { AvailabilitySearchForm } from '../booking/AvailabilitySearchForm';
 import { CONTACT } from '../../lib/contact';
 import { BRAND } from '@/lib/constants';
 import { TRUST_STATS } from '../../lib/testimonials';
@@ -11,8 +11,9 @@ import heroPhoto from '../../public/images/stock/hero-tsavo-dusk.jpg';
    HERO — a car rental first screen.
    Full-bleed photo (stock for now: public/images/stock/CREDITS.md),
    headline + price + trust badges on the left, and the booking
-   box on the right (CarRequestForm: collects a request and emails
-   it to the team). Phones: text first, then the booking box.
+   box on the right (AvailabilitySearchForm: where, when and what car,
+   no personal details; opens /availability). Phones: text first,
+   then the booking box.
    ───────────────────────────────────────────────────────────── */
 
 
@@ -153,7 +154,7 @@ export function Hero() {
           <p className="font-display text-2xl lg:text-[2rem] xl:text-[2.25rem] lg:leading-[1.1] text-ink tracking-[-0.015em] [text-wrap:balance] mb-5 lg:mb-8">
             Where and when do you need a car?
           </p>
-          <CarRequestForm />
+          <AvailabilitySearchForm />
         </div>
 
         {/* Desktop: a quiet way to talk instead */}

@@ -16,7 +16,7 @@ import { buildPageMetadata } from '../lib/metadata';
 
    Flow (a car rental sales page):
      1.  Hero             — photo, price, trust badges + booking box
-                            (CarRequestForm emails each request)
+                            (search opens /availability)
      2.  FeaturedFleet    — cars and prices
      3.  ServicesGrid     — how it works
      4.  AboutSnapshot    — why Royride (photo + promises)
