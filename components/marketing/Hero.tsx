@@ -1,163 +1,121 @@
-'use client';
-
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import { CreditCard, MessageCircle, Star, CarFront, CalendarCheck } from 'lucide-react';
+import { CarRequestForm } from '../booking/CarRequestForm';
+import { CONTACT } from '../../lib/contact';
+import { TRUST_STATS } from '../../lib/testimonials';
+import { getFleetSize, getPriceRange } from '../../lib/vehicles';
+import heroPhoto from '../../public/images/stock/hero-tsavo-dusk.jpg';
 
 /* ─────────────────────────────────────────────────────────────
-   HERO
-   Full-width editorial statement. Single focal point.
-
-   The trust strip (4.9 · 46 vehicles · Since 2019) now lives
-   in the BookingBar, right below the service tabs. The hero
-   stays purely editorial.
-
-   CTAs:
-     • Primary — Get a Quote (pill, copper gradient, arrow badge)
-     • Secondary — Explore the Fleet (ghost pill, hidden on mobile)
-
-   No scroll cue — the tabs below act as the next step.
+   HERO — a car rental first screen.
+   Full-bleed photo (stock for now: public/images/stock/CREDITS.md),
+   headline + price + trust badges on the left, and the booking
+   box on the right (CarRequestForm: collects a request and emails
+   it to the team). Phones: text first, then the booking box.
    ───────────────────────────────────────────────────────────── */
 
 export function Hero() {
+  const fromPrice = getPriceRange().min.toLocaleString('en-KE');
+  const fleetSize = getFleetSize();
+  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`;
+
+  const badges = [
+    { icon: Star, text: `${TRUST_STATS.rating} on Google · ${TRUST_STATS.reviewCount}+ reviews` },
+    { icon: CarFront, text: `${fleetSize} cars to choose from` },
+    { icon: CalendarCheck, text: `Since ${TRUST_STATS.founded}` },
+    { icon: CreditCard, text: 'M-Pesa, cash or bank' },
+  ];
+
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-obsidian-950 flex items-center">
-
-      {/* LAYER 1 — Base gradient */}
+    <section id="book" className="relative overflow-hidden bg-obsidian-950">
+      {/* Photo */}
+      <Image
+        src={heroPhoto}
+        alt="An SUV driving on a dusty Kenyan road at dusk"
+        fill
+        priority
+        placeholder="blur"
+        sizes="100vw"
+        className="object-cover object-[50%_60%]"
+      />
+      {/* Shading: dark on the text side and at the bottom, so words stay readable */}
       <div
         aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(135deg, #070708 0%, #0E0E10 45%, #18181B 100%)',
-        }}
+        className="absolute inset-0 bg-gradient-to-b from-obsidian-950/80 via-obsidian-950/55 to-obsidian-950 lg:bg-gradient-to-r lg:from-obsidian-950/95 lg:via-obsidian-950/55 lg:to-obsidian-950/30"
       />
-
-      {/* LAYER 2 — Copper ambient glow */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 1100px 700px at 78% 12%, rgba(194,112,46,0.22) 0%, transparent 58%)',
-        }}
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian-950 to-transparent"
       />
+      <div className="grain-overlay absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none" />
 
-      {/* LAYER 3 — Cool counter-glow */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 800px 560px at 8% 88%, rgba(63,63,70,0.38) 0%, transparent 62%)',
-        }}
-      />
-
-      {/* LAYER 4 — Vignette */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, transparent 40%, rgba(7,7,8,0.6) 100%)',
-        }}
-      />
-
-      {/* LAYER 5 — Grain */}
-      <div className="grain-overlay absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none" />
-
-      {/* LAYER 6 — Copper bottom hairline */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper-500/25 to-transparent"
-      />
-
-      {/* CONTENT */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 pt-32 pb-16 w-full text-center">
-
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-3 mb-8">
-          <span className="w-8 h-px bg-copper-500/60" aria-hidden="true" />
-          <p className="text-[10px] uppercase tracking-[0.32em] text-copper-300 font-semibold">
-            Premium Car Hire · Nairobi
+      <div className="relative z-10 max-w-site-padded mx-auto px-6 lg:px-8 xl:px-12 pt-28 lg:pt-36 pb-14 lg:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-10 lg:gap-16 items-center lg:min-h-[min(100svh,960px)]">
+        {/* Left: the pitch */}
+        <div className="max-w-2xl">
+          <p className="inline-flex items-center gap-3 mb-6 text-[10px] uppercase tracking-[0.32em] text-copper-300 font-semibold">
+            <span className="w-8 h-px bg-copper-500/60" aria-hidden="true" />
+            Car hire · Nairobi
           </p>
-          <span className="w-8 h-px bg-copper-500/60" aria-hidden="true" />
+
+          <h1 className="font-display text-white leading-[1.02] mb-6 text-[clamp(2.5rem,5.2vw,4.75rem)] tracking-[-0.025em]">
+            Car hire in Nairobi,{' '}
+            <span className="italic font-light text-copper-200">delivered to your door.</span>
+          </h1>
+
+          <p className="text-base lg:text-lg text-white/70 max-w-xl mb-7 font-light leading-relaxed">
+            Self-drive or with a driver, for a day, a week or a month. Clean, insured cars brought to your
+            home, hotel or JKIA.
+          </p>
+
+          <p className="mb-8 text-white">
+            <span className="text-sm text-white/60">Cars from </span>
+            <span className="font-display text-3xl lg:text-4xl tracking-[-0.02em]">KES {fromPrice}</span>
+            <span className="text-sm text-white/60"> / day</span>
+          </p>
+
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 max-w-lg">
+            {badges.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2.5 text-[13px] text-white/80">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/[0.08] border border-white/10 text-copper-300 shrink-0">
+                  <Icon size={13} strokeWidth={2.25} aria-hidden="true" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+
+          {/* Phones: quick routes before the form */}
+          <div className="mt-8 flex gap-3 lg:hidden">
+            <a
+              href="#request"
+              className="flex-1 inline-flex items-center justify-center h-12 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian-950"
+              style={{ backgroundImage: 'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)' }}
+            >
+              Check availability
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-lg border border-white/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
+            >
+              <MessageCircle size={15} strokeWidth={2.25} aria-hidden="true" />
+              WhatsApp
+            </a>
+          </div>
         </div>
 
-        {/* Headline */}
-        <h1 className="font-display text-white leading-[0.95] mb-8 text-[clamp(2.75rem,8vw,6.5rem)] tracking-[-0.025em]">
-          Private, clean,
-          <br />
-          &amp; reliable cars
-          <br />
-          <span className="italic font-light text-copper-200">
-            for hire in Nairobi.
-          </span>
-        </h1>
-
-        {/* Subhead */}
-        <p className="text-lg lg:text-xl text-white/65 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-          Rent private cars in Nairobi — short-term, long-term, and
-          chauffeur-driven. Delivered to your door, anywhere in Kenya.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-
-          {/* Primary: Get a Quote */}
-          <Link
-            href="/quote"
-            className="
-              group relative inline-flex items-center justify-between gap-3
-              w-full max-w-xs sm:w-auto sm:max-w-none
-              pl-6 pr-2 py-2
-              text-[11px] font-semibold uppercase tracking-[0.18em]
-              text-obsidian-950 rounded-full
-              overflow-hidden
-              transition-all duration-400 ease-lux
-              hover:-translate-y-0.5
-            "
-            style={{
-              backgroundImage:
-                'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
-              boxShadow:
-                '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
-            }}
-          >
-            <span className="relative z-10 whitespace-nowrap">
-              Get a Quote
-            </span>
-            <span className="relative z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-obsidian-950 text-copper-300 transition-all duration-400 ease-lux group-hover:rotate-45 shrink-0">
-              <ArrowUpRight size={14} strokeWidth={2.5} />
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-              style={{
-                background:
-                  'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-              }}
-            />
-          </Link>
-
-          {/* Secondary: Explore the Fleet — hidden on mobile */}
-          <Link
-            href="/vehicles"
-            className="
-              group relative hidden sm:inline-flex items-center justify-between gap-3
-              pl-6 pr-2 py-2
-              text-[11px] font-semibold uppercase tracking-[0.18em]
-              text-white
-              border border-white/20 rounded-full
-              transition-all duration-400 ease-lux
-              hover:border-copper-400/70 hover:bg-copper-500/[0.05]
-              hover:-translate-y-0.5
-            "
-          >
-            <span className="whitespace-nowrap">Explore the Fleet</span>
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-copper-500 text-obsidian-950 transition-all duration-400 ease-lux group-hover:bg-copper-400 group-hover:rotate-45 shrink-0">
-              <ArrowUpRight size={14} strokeWidth={2.5} />
-            </span>
-          </Link>
+        {/* Right: the booking box */}
+        <div
+          id="request"
+          className="scroll-mt-24 bg-surface rounded-2xl p-6 sm:p-7 shadow-[0_32px_80px_rgba(0,0,0,0.45)] border border-white/10"
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper-600 mb-1.5">
+            Check availability
+          </p>
+          <p className="font-display text-2xl text-ink tracking-[-0.015em] mb-5">Where and when do you need a car?</p>
+          <CarRequestForm />
         </div>
       </div>
     </section>
