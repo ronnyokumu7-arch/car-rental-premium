@@ -29,7 +29,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Are the cars insured?',
-    a: 'Yes. Every car is comprehensively insured, inspected and cleaned before each hire, and handed over with a full tank.',
+    a: 'Yes. Every car is comprehensively insured, inspected and cleaned before each hire.',
   },
   {
     q: 'How can I pay?',

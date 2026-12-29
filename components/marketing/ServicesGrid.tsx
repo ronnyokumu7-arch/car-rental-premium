@@ -55,7 +55,7 @@ const STEPS = [
     title: 'You drive',
     duration: 'Anywhere in Kenya',
     description:
-      'Fully insured, freshly cleaned, tank filled. Explore Kenya on your own terms.',
+      'Fully insured and freshly cleaned. Explore Kenya on your own terms.',
   },
   {
     icon: RotateCcw,

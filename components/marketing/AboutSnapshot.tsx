@@ -22,7 +22,7 @@ export function AboutSnapshot() {
   const fleetSize = getFleetSize();
   const promises = [
     { icon: ShieldCheck, title: 'Comprehensively insured', text: 'Every car, every hire.' },
-    { icon: Sparkles, title: 'Clean, with a full tank', text: 'Inspected before each handover.' },
+    { icon: Sparkles, title: 'Clean and checked', text: 'Inspected and cleaned before each handover.' },
     { icon: MapPin, title: 'Delivered to you', text: 'Home, hotel, office or JKIA.' },
     { icon: CalendarX, title: 'Free cancellation', text: 'Up to 24 hours before pickup.' },
   ];

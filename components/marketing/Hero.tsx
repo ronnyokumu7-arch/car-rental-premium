@@ -27,8 +27,11 @@ export function Hero() {
   ];
 
   return (
-    <section id="book" className="relative overflow-hidden bg-obsidian-950">
-      {/* Photo */}
+    <section id="book" className="relative bg-background lg:bg-obsidian-950 lg:overflow-hidden">
+      {/* Photo + shading. Phones: it stops part-way down the booking box, so the box
+          sits half on the photo and half on the light section, and the car shows
+          in the gap above the box. Desktop: it fills the whole hero. */}
+      <div className="absolute inset-x-0 top-0 bottom-[300px] overflow-hidden bg-obsidian-950 lg:bottom-0">
       <Image
         src={heroPhoto}
         alt="An SUV driving on a dusty Kenyan road at dusk"
@@ -36,20 +39,21 @@ export function Hero() {
         priority
         placeholder="blur"
         sizes="100vw"
-        className="object-cover object-[50%_60%]"
+        className="object-cover object-[50%_58%] lg:object-[50%_60%]"
       />
       {/* Shading: dark on the text side and at the bottom, so words stay readable */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-obsidian-950/80 via-obsidian-950/55 to-obsidian-950 lg:bg-gradient-to-r lg:from-obsidian-950/95 lg:via-obsidian-950/55 lg:to-obsidian-950/30"
+        className="absolute inset-0 bg-gradient-to-b from-obsidian-950/85 via-obsidian-950/40 to-obsidian-950/25 lg:bg-gradient-to-r lg:from-obsidian-950/95 lg:via-obsidian-950/55 lg:to-obsidian-950/30"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian-950 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian-950 to-transparent hidden lg:block"
       />
       <div className="grain-overlay absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none" />
+      </div>
 
-      <div className="relative z-10 max-w-site-padded mx-auto px-6 lg:px-8 xl:px-12 pt-28 lg:pt-36 pb-14 lg:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-10 lg:gap-16 items-center lg:min-h-[min(100svh,960px)]">
+      <div className="relative z-10 max-w-site-padded mx-auto px-6 lg:px-8 xl:px-12 pt-28 lg:pt-36 pb-4 lg:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-10 lg:gap-16 items-center lg:min-h-[min(100svh,960px)]">
         {/* Left: the pitch */}
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-3 mb-6 text-[10px] uppercase tracking-[0.32em] text-copper-300 font-semibold">
@@ -109,7 +113,7 @@ export function Hero() {
         {/* Right: the booking box */}
         <div
           id="request"
-          className="scroll-mt-24 bg-surface rounded-2xl p-6 sm:p-7 shadow-[0_32px_80px_rgba(0,0,0,0.45)] border border-white/10"
+          className="mt-[200px] lg:mt-0 scroll-mt-24 bg-surface rounded-2xl p-6 sm:p-7 shadow-[0_32px_80px_rgba(0,0,0,0.45)] border border-white/10"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper-600 mb-1.5">
             Check availability

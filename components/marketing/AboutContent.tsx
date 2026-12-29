@@ -347,8 +347,8 @@ export function AboutContent() {
                   description="Reach a real person — day or night."
                 />
                 <Standard
-                  title="Fuel-ready delivery"
-                  description="Arrives with a full tank, ready to drive."
+                  title="Delivered to your door"
+                  description="Home, hotel, office or JKIA."
                 />
                 <Standard
                   title="Documented handover"
