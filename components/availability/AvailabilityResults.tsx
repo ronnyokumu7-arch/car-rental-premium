@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, CalendarClock, CarFront, Cog, Fuel, UserRound, Users, X } from 'lucide-react';
-import { kes, shortDate, type Search } from '../../lib/availabilitySearch';
+import { dateTimeLabel, kes, shortDate, type Search } from '../../lib/availabilitySearch';
 import type { AvailabilityState } from '../../lib/rentalGarage';
 import { RequestDetailsForm, type ChosenCar, type SendRequest } from './RequestDetailsForm';
 
@@ -260,7 +260,8 @@ function RequestSheet({
               {item.make} {item.model}
             </p>
             <p className="mt-1.5 text-[13px] text-ink-muted tabular-nums">
-              {shortDate(search.from)} → {shortDate(search.to)} · {days} {days === 1 ? 'day' : 'days'} · {search.placeLabel}
+              {dateTimeLabel(search.from, search.fromTime)} → {dateTimeLabel(search.to, search.toTime)} · {days}{' '}
+              {days === 1 ? 'day' : 'days'} · {search.placeLabel}
             </p>
             {!booked && item.total != null && (
               <p className="mt-1 text-[13px] text-ink tabular-nums">

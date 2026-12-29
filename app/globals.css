@@ -270,11 +270,11 @@
     color: var(--ink-subtle);
   }
 
-  /* Date/time picker calendar icon — copper tinted */
+  /* Date/time picker calendar icon — tinted to the brand blue (petrol #005B7F) */
   .booking-input::-webkit-calendar-picker-indicator {
     opacity: 0.7;
     cursor: pointer;
-    filter: invert(48%) sepia(38%) saturate(1234%) hue-rotate(340deg) brightness(92%) contrast(88%);
+    filter: invert(22%) sepia(90%) saturate(1600%) hue-rotate(176deg) brightness(90%) contrast(101%);
   }
 
   .booking-input::-webkit-calendar-picker-indicator:hover {
@@ -282,7 +282,7 @@
   }
 
   .dark .booking-input::-webkit-calendar-picker-indicator {
-    filter: invert(72%) sepia(30%) saturate(600%) hue-rotate(340deg) brightness(95%) contrast(85%);
+    filter: invert(70%) sepia(25%) saturate(700%) hue-rotate(160deg) brightness(95%) contrast(90%);
   }
 }
 

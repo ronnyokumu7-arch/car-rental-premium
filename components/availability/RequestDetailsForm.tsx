@@ -94,7 +94,9 @@ export function RequestDetailsForm({
       <input type="hidden" name="service" value={search.service} />
       <input type="hidden" name="place" value={search.place} />
       <input type="hidden" name="from" value={search.from} />
+      <input type="hidden" name="ft" value={search.fromTime} />
       {search.to && <input type="hidden" name="to" value={search.to} />}
+      {search.toTime && <input type="hidden" name="tt" value={search.toTime} />}
       {search.flight && <input type="hidden" name="flight" value={search.flight} />}
       {car && (
         <>
@@ -190,8 +192,10 @@ export function RequestDetailsForm({
           </label>
         </div>
 
-        {(state.message || err.from || err.to) && !state.success && (
-          <p className="text-sm text-red-600">{state.message ?? err.from?.[0] ?? err.to?.[0]}</p>
+        {(state.message || err.from || err.ft || err.fromTime || err.to || err.toTime) && !state.success && (
+          <p className="text-sm text-red-600">
+            {state.message ?? err.from?.[0] ?? err.ft?.[0] ?? err.fromTime?.[0] ?? err.to?.[0] ?? err.toTime?.[0]}
+          </p>
         )}
 
         <div className="pt-1">

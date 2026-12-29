@@ -14,7 +14,7 @@ import {
   nairobiMoment,
   readSearch,
   searchProblem,
-  shortDate,
+  dateTimeLabel,
   type Search,
 } from '../../lib/availabilitySearch';
 import { getAvailability, getFleet, type Availability, type Fleet } from '../../lib/rentalGarage';
@@ -83,14 +83,14 @@ export default async function AvailabilityPage({
   const search = readSearch(searchParams);
   const problem = searchProblem(search);
   const airport = search.service === 'Airport pickup';
-  const days = search.to && search.from ? hireDays(search.from, search.to) : 0;
+  let days = problem || airport ? 0 : hireDays(search);
 
   let fleet: Fleet | null = null;
   let availability: Availability | null = null;
   if (!problem && !airport) {
     [fleet, availability] = await Promise.all([
       getFleet(),
-      getAvailability(nairobiMoment(search.from), nairobiMoment(search.to)),
+      getAvailability(nairobiMoment(search.from, search.fromTime), nairobiMoment(search.to, search.toTime)),
     ]);
   }
 
@@ -106,6 +106,7 @@ export default async function AvailabilityPage({
     }
   }
   const live = Boolean(fleet && availability);
+  if (availability) days = availability.days; // the app's count, the one the prices use
   const free = items.reduce((n, i) => n + i.available, 0);
 
   return (
@@ -125,15 +126,15 @@ export default async function AvailabilityPage({
         />
         <div className="relative max-w-site mx-auto">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-300 mb-4">
-            {search.service}
-            {!problem && !airport && ` · ${search.placeLabel}`}
+            {airport ? 'Airport pickup' : problem ? 'Check availability' : `Pickup at ${search.placeLabel}`}
           </p>
           <h1 className="font-display text-white leading-[1.05] tracking-[-0.025em] text-[clamp(2.1rem,5vw,3.75rem)] max-w-4xl">
             <Headline search={search} problem={Boolean(problem)} live={live} free={free} airport={airport} />
           </h1>
           {!problem && !airport && (
             <p className="mt-4 text-base lg:text-lg text-white/65 font-light tabular-nums">
-              {shortDate(search.from)} → {shortDate(search.to)} · {days} {days === 1 ? 'day' : 'days'}
+              {dateTimeLabel(search.from, search.fromTime)} → {dateTimeLabel(search.to, search.toTime)} · {days}{' '}
+              {days === 1 ? 'day' : 'days'}
             </p>
           )}
         </div>
@@ -219,7 +220,7 @@ function Headline({
   airport: boolean;
 }) {
   if (problem) return <>Check your dates.</>;
-  if (airport) return <>Airport pickup on {shortDate(search.from)}.</>;
+  if (airport) return <>Airport pickup on {dateTimeLabel(search.from, search.fromTime)}.</>;
   if (!live) return <>Let&apos;s find you a car.</>;
   if (free === 0) return <>Fully booked for these dates.</>;
   return (

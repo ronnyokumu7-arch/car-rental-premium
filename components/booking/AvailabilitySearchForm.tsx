@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Calendar, Car, MapPin, Plane } from 'lucide-react';
-import { REQUEST_CAR_TYPES, REQUEST_SERVICES, type RequestService } from '../../lib/carRequest';
+import { ArrowRight, Calendar, Car, Clock, MapPin } from 'lucide-react';
+import { REQUEST_CAR_TYPES } from '../../lib/carRequest';
 import { LOCATIONS } from '../../lib/locations';
 import {
-  SERVICE_SLUGS,
+  TIME_OPTIONS,
   nairobiToday,
   searchHref,
   searchProblem,
@@ -18,13 +18,14 @@ import { Select, type SelectOption } from '../ui/Select';
 import { FieldWrapper } from './shared';
 
 /* ─────────────────────────────────────────────────────────────
-   AVAILABILITY SEARCH — the booking box in the hero, and the
-   "change search" bar on /availability.
+   AVAILABILITY SEARCH — the box in the hero, and the "change
+   search" box on /availability.
 
-   Asks only where, when and what kind of car. No name or phone:
-   the visitor sees what's free first and leaves their details
-   only when they choose a car. Opens /availability (a plain GET
-   form, so it also works before the page's scripts load).
+   Only checks which cars are free: place, pickup and return
+   date + time, and (optionally) a kind of car. No name or phone,
+   and no choice of service (self-drive / driver / airport): that
+   belongs to the quote and booking widgets. Opens /availability
+   (a plain GET form, so it also works before scripts load).
    ───────────────────────────────────────────────────────────── */
 
 const LOCATION_OPTIONS: SelectOption[] = LOCATIONS.map((l) => ({
@@ -48,30 +49,39 @@ export function AvailabilitySearchForm({
   footnote?: string | null;
 }) {
   const router = useRouter();
-  const [service, setService] = useState<RequestService>(initial?.service ?? 'Self-drive');
   const [place, setPlace] = useState(initial?.place ?? 'utawala-office');
   const [from, setFrom] = useState(initial?.from ?? '');
+  const [fromTime, setFromTime] = useState(initial?.fromTime ?? '');
   const [to, setTo] = useState(initial?.to ?? '');
+  const [toTime, setToTime] = useState(initial?.toTime ?? '');
   const [type, setType] = useState(initial?.type ?? 'Any');
-  const [flight, setFlight] = useState(initial?.flight ?? '');
   const [problem, setProblem] = useState<SearchProblem | null>(null);
   const [going, setGoing] = useState(false);
   const today = useMemo(() => nairobiToday(), []);
-  const airport = service === 'Airport pickup';
 
-  // Airport pickups start at JKIA; switching back keeps whatever the visitor chose.
+  // A message about the dates goes away as soon as the visitor changes them.
   useEffect(() => {
-    if (airport && place === 'utawala-office') setPlace('jkia');
-  }, [airport, place]);
+    setProblem(null);
+  }, [from, fromTime, to, toTime]);
 
   // A return date before the new pickup date is cleared rather than kept wrong.
   useEffect(() => {
-    if (from && to && to <= from) setTo('');
+    if (from && to && to < from) setTo('');
   }, [from, to]);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const search: Search = { service, place, placeLabel: placeLabel(place), from, to, type, flight: flight.trim() };
+    const search: Search = {
+      service: 'Self-drive',
+      place,
+      placeLabel: placeLabel(place),
+      from,
+      fromTime,
+      to,
+      toTime,
+      type,
+      flight: '',
+    };
     const found = searchProblem(search);
     setProblem(found);
     if (found) return;
@@ -91,26 +101,8 @@ export function AvailabilitySearchForm({
 
   return (
     <form action="/availability" method="get" onSubmit={onSubmit} noValidate>
-      <input type="hidden" name="service" value={SERVICE_SLUGS[service]} />
-      <div role="radiogroup" aria-label="Service" className="grid grid-cols-3 gap-1 p-1 bg-surface-sunken rounded-xl mb-5">
-        {REQUEST_SERVICES.map((s) => (
-          <button
-            key={s}
-            type="button"
-            role="radio"
-            aria-checked={service === s}
-            onClick={() => setService(s)}
-            className={`h-10 rounded-lg text-[11px] font-semibold tracking-wide transition-all duration-200 ${
-              service === s ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink'
-            }`}
-          >
-            {s}
-          </button>
-        ))}
-      </div>
-
       <div className="space-y-4">
-        <FieldWrapper label={airport ? 'Pick me up at' : 'Pickup place'} icon={<MapPin size={14} />}>
+        <FieldWrapper label="Pickup place" icon={<MapPin size={14} />}>
           <Select
             name="place"
             value={place}
@@ -121,8 +113,8 @@ export function AvailabilitySearchForm({
           />
         </FieldWrapper>
 
-        <div className="grid grid-cols-2 gap-3">
-          <FieldWrapper label={airport ? 'Arrival date' : 'Pickup date'} icon={<Calendar size={14} />}>
+        <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3">
+          <FieldWrapper label="Pickup date" icon={<Calendar size={14} />}>
             <input
               name="from"
               type="date"
@@ -134,47 +126,59 @@ export function AvailabilitySearchForm({
             />
             {err('from')}
           </FieldWrapper>
-          {airport ? (
-            <FieldWrapper label="Flight (optional)" icon={<Plane size={14} />}>
-              <input
-                name="flight"
-                type="text"
-                placeholder="e.g. KQ 101"
-                value={flight}
-                onChange={(e) => setFlight(e.target.value)}
-                maxLength={20}
-                className="booking-input"
-                autoComplete="off"
-              />
-            </FieldWrapper>
-          ) : (
-            <FieldWrapper label="Return date" icon={<Calendar size={14} />}>
-              <input
-                name="to"
-                type="date"
-                min={from || today}
-                value={to}
-                onChange={(e) => setTo(e.target.value)}
-                className="booking-input"
-                aria-invalid={problem?.field === 'to'}
-              />
-              {err('to')}
-            </FieldWrapper>
-          )}
+          <FieldWrapper label="Pickup time" icon={<Clock size={14} />}>
+            <Select
+              name="ft"
+              value={fromTime}
+              onChange={setFromTime}
+              options={TIME_OPTIONS}
+              placeholder="Time"
+              startAt="09:00"
+              sheetTitle="Pickup time"
+              ariaLabel="Pickup time"
+            />
+            {err('fromTime')}
+          </FieldWrapper>
         </div>
 
-        {!airport && (
-          <FieldWrapper label="Car type" icon={<Car size={14} />}>
-            <Select
-              name="type"
-              value={type}
-              onChange={setType}
-              options={CAR_TYPE_OPTIONS}
-              sheetTitle="Car type"
-              ariaLabel="Car type"
+        <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3">
+          <FieldWrapper label="Return date" icon={<Calendar size={14} />}>
+            <input
+              name="to"
+              type="date"
+              min={from || today}
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              className="booking-input"
+              aria-invalid={problem?.field === 'to'}
             />
+            {err('to')}
           </FieldWrapper>
-        )}
+          <FieldWrapper label="Return time" icon={<Clock size={14} />}>
+            <Select
+              name="tt"
+              value={toTime}
+              onChange={setToTime}
+              options={TIME_OPTIONS}
+              placeholder="Time"
+              startAt={fromTime || '09:00'}
+              sheetTitle="Return time"
+              ariaLabel="Return time"
+            />
+            {err('toTime')}
+          </FieldWrapper>
+        </div>
+
+        <FieldWrapper label="Car type" icon={<Car size={14} />}>
+          <Select
+            name="type"
+            value={type}
+            onChange={setType}
+            options={CAR_TYPE_OPTIONS}
+            sheetTitle="Car type"
+            ariaLabel="Car type"
+          />
+        </FieldWrapper>
 
         <div className="pt-1">
           <button
@@ -187,7 +191,7 @@ export function AvailabilitySearchForm({
               boxShadow: '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 28px rgb(var(--accent-500) / 0.32)',
             }}
           >
-            {going ? 'Checking…' : airport ? 'Continue' : submitLabel}
+            {going ? 'Checking…' : submitLabel}
             {!going && (
               <ArrowRight
                 size={15}

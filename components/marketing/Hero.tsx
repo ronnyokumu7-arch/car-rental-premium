@@ -95,21 +95,21 @@ export function Hero() {
             ))}
           </ul>
 
-          {/* Phones: quick routes before the form */}
-          <div className="mt-8 flex gap-3 lg:hidden">
+          {/* Phones: quick routes before the availability box, one under the other */}
+          <div className="mt-8 flex flex-col gap-3 lg:hidden">
             <a
-              href="#request"
-              className="flex-1 inline-flex items-center justify-center h-12 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent"
+              href="/quote"
+              className="w-full inline-flex items-center justify-center h-12 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent"
               style={{ backgroundImage: 'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)' }}
             >
-              Check availability
+              Get a quote
             </a>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-lg border border-white/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
+              className="w-full inline-flex items-center justify-center gap-2 h-12 px-4 rounded-lg border border-white/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
             >
               <MessageCircle size={15} strokeWidth={2.25} aria-hidden="true" />
               WhatsApp
@@ -121,7 +121,7 @@ export function Hero() {
 
       {/* Right: the booking box.
           Phones: a light card that overlaps into the section below.
-          Desktop: a glass panel that is part of the hero — from under the top bar
+          Desktop: a white panel that is part of the hero — from under the top bar
           to the bottom of the hero, out to the right edge. */}
       <div
         id="request"

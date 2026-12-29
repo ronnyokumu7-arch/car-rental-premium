@@ -10,8 +10,9 @@ import {
   hireDays,
   kes,
   nairobiMoment,
-  nairobiToday,
   placeLabel,
+  searchProblem,
+  timeLabel,
 } from '../../lib/availabilitySearch';
 import { sendEnquiry } from '../../lib/rentalGarage';
 import { ACCENT } from '@/lib/brand/palettes';
@@ -38,6 +39,7 @@ const FROM_EMAIL = `Royride Website <sales@royride.com>`;
 const DESTINATION_EMAIL = 'ronnyokumu7@gmail.com';
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const clockTime = /^([01]\d|2[0-3]):[0-5]\d$/;
 const phoneRule = z
   .string()
   .trim()
@@ -50,7 +52,9 @@ const requestSchema = z
     service: z.enum(REQUEST_SERVICES, { error: 'Please choose a service' }),
     place: z.string().trim().min(1, 'Please choose a pickup place').max(80),
     from: z.string().regex(isoDate, 'Please choose a pickup date'),
+    ft: z.string().regex(clockTime, 'Please choose a pickup time'),
     to: z.string().optional(),
+    tt: z.string().optional(),
     flight: z.string().trim().max(20, 'Flight number is too long').optional(),
     groupKey: z.string().trim().max(160).optional(),
     carLabel: z.string().trim().max(120).optional(),
@@ -65,16 +69,19 @@ const requestSchema = z
     company: z.string().max(0).optional(),
   })
   .superRefine((d, ctx) => {
-    if (d.from < nairobiToday()) {
-      ctx.addIssue({ code: 'custom', path: ['from'], message: 'The pickup date is in the past' });
-    }
-    if (d.service !== 'Airport pickup') {
-      if (!d.to || !isoDate.test(d.to)) {
-        ctx.addIssue({ code: 'custom', path: ['to'], message: 'Please choose a return date' });
-      } else if (d.to <= d.from) {
-        ctx.addIssue({ code: 'custom', path: ['to'], message: 'The return date must be after pickup' });
-      }
-    }
+    // The same date and time rules as the search.
+    const problem = searchProblem({
+      service: d.service,
+      place: d.place,
+      placeLabel: '',
+      from: d.from,
+      fromTime: d.ft,
+      to: d.to && isoDate.test(d.to) ? d.to : '',
+      toTime: d.tt && clockTime.test(d.tt) ? d.tt : '',
+      type: 'Any',
+      flight: '',
+    });
+    if (problem) ctx.addIssue({ code: 'custom', path: [problem.field], message: problem.message });
   });
 
 export type CarRequestState = {
@@ -183,7 +190,9 @@ export async function submitCarRequest(_prev: CarRequestState, formData: FormDat
     service: str(formData, 'service'),
     place: str(formData, 'place'),
     from: str(formData, 'from'),
+    ft: str(formData, 'ft'),
     to: str(formData, 'to') || undefined,
+    tt: str(formData, 'tt') || undefined,
     flight: str(formData, 'flight') || undefined,
     groupKey: str(formData, 'groupKey') || undefined,
     carLabel: str(formData, 'carLabel') || undefined,
@@ -208,16 +217,21 @@ export async function submitCarRequest(_prev: CarRequestState, formData: FormDat
   const airport = d.service === 'Airport pickup';
   const place = placeLabel(d.place);
   const when = airport
-    ? `${niceDate(d.from)}${d.flight ? ` · flight ${d.flight}` : ''}`
-    : `${niceDate(d.from)} → ${niceDate(d.to!)} (${hireDays(d.from, d.to!)} days)`;
+    ? `${niceDate(d.from)}, ${timeLabel(d.ft)}${d.flight ? ` · flight ${d.flight}` : ''}`
+    : `${niceDate(d.from)}, ${timeLabel(d.ft)} → ${niceDate(d.to!)}, ${timeLabel(d.tt!)} (${hireDays({
+        from: d.from,
+        fromTime: d.ft,
+        to: d.to!,
+        toTime: d.tt!,
+      })} days)`;
   const car = d.carLabel || (airport ? '' : 'Any car');
 
   const saved = await sendEnquiry({
     service: SERVICE_FOR_APP[d.service],
     group_key: d.groupKey || undefined,
     pickup_place: place,
-    pickup_at: nairobiMoment(d.from),
-    return_at: airport ? undefined : nairobiMoment(d.to!),
+    pickup_at: nairobiMoment(d.from, d.ft),
+    return_at: airport ? undefined : nairobiMoment(d.to!, d.tt!),
     flight: d.flight || undefined,
     quoted_total: d.quotedTotal,
     full_name: d.name,

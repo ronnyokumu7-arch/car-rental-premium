@@ -58,6 +58,8 @@ interface SelectProps {
   groups?: SelectGroup[];
   /** Text shown when value is empty */
   placeholder?: string;
+  /** With nothing chosen yet, the list opens scrolled to this option (e.g. a sensible time of day). */
+  startAt?: string;
   /** Classes applied to the trigger button */
   className?: string;
   disabled?: boolean;
@@ -90,6 +92,7 @@ export function Select({
   id,
   ariaLabel,
   sheetTitle,
+  startAt,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -133,8 +136,9 @@ export function Select({
     if (disabled) return;
     setOpen(true);
     const idx = flatOptions.findIndex((o) => o.value === value);
-    setActiveIndex(idx >= 0 ? idx : 0);
-  }, [disabled, flatOptions, value]);
+    const start = startAt ? flatOptions.findIndex((o) => o.value === startAt) : -1;
+    setActiveIndex(idx >= 0 ? idx : Math.max(start, 0));
+  }, [disabled, flatOptions, value, startAt]);
 
   const closeMenu = useCallback(() => {
     setOpen(false);
@@ -188,7 +192,11 @@ export function Select({
     const el = listRef.current?.querySelector<HTMLElement>(
       `[data-index="${activeIndex}"]`
     );
-    el?.scrollIntoView({ block: 'nearest' });
+    const list = listRef.current;
+    if (!el || !list) return;
+    // Scroll only the list (never the page) so the option sits in its middle.
+    const offset = el.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    list.scrollTop += offset - (list.clientHeight - el.offsetHeight) / 2;
   }, [open, activeIndex]);
 
   /* ── Type-ahead ── */
