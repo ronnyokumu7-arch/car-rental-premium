@@ -55,13 +55,15 @@ export function TestimonialCard({
 
   return (
     <motion.figure
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{
-        duration: 0.6,
-        delay: index * 0.08,
-        ease: [0.22, 1, 0.36, 1],
+      /* Follows the parent's reveal ("hidden" → "show"), so cards still
+         off to the side in the phone carousel are ready when swiped to. */
+      variants={{
+        hidden: { opacity: 0, y: 24 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] },
+        },
       }}
       className="
         relative flex flex-col

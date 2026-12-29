@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { ArrowRight, Star } from 'lucide-react';
 import { TestimonialCard } from './TestimonialCard';
 import { getFeaturedTestimonials, TRUST_STATS } from '../../lib/testimonials';
@@ -11,7 +12,7 @@ import { getFeaturedTestimonials, TRUST_STATS } from '../../lib/testimonials';
    Social proof section — used on homepage and /about.
 
    Layout:
-     • Mobile:  one full-width card per view, snap carousel
+     • Mobile:  swipe carousel, one card at a time with the next peeking in
      • Desktop: static 3-column grid
 
    Data comes from lib/testimonials.ts — never hardcoded here.
@@ -23,57 +24,100 @@ export function Testimonials() {
   const featured = getFeaturedTestimonials(6);
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  /* Set once the visitor touches the carousel: from then on they are in control. */
+  const userTookOver = useRef(false);
 
-  /* ── Auto-advance on mobile only ── */
+  /* Scroll position of card i: cards are narrower than the screen,
+     so measure them instead of using the screen width. */
+  const cardLeft = useCallback((index: number) => {
+    const carousel = carouselRef.current;
+    const cards = carousel?.children;
+    if (!carousel || !cards || !cards[index]) return 0;
+    return (cards[index] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+  }, []);
+
+  const isCarousel = () => {
+    const c = carouselRef.current;
+    return !!c && c.scrollWidth > c.clientWidth + 1;
+  };
+
+  /* ── Auto-advance: phones only, only while on screen, stops for good
+        once the visitor swipes or taps, never with reduced motion ── */
   useEffect(() => {
     const carousel = carouselRef.current;
     if (!carousel) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let onScreen = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(carousel);
+
+    const takeOver = () => {
+      userTookOver.current = true;
+    };
+    carousel.addEventListener('pointerdown', takeOver, { passive: true });
+    carousel.addEventListener('touchstart', takeOver, { passive: true });
+    carousel.addEventListener('wheel', takeOver, { passive: true });
 
     const timer = window.setInterval(() => {
-      const isScrollable = carousel.scrollWidth > carousel.clientWidth;
-      if (!isScrollable) return;
-
-      setActiveIndex((prev) => {
-        const next = (prev + 1) % featured.length;
-        carousel.scrollTo({
-          left: next * carousel.clientWidth,
-          behavior: 'smooth',
-        });
-        return next;
-      });
+      if (userTookOver.current || !onScreen || document.hidden || !isCarousel()) return;
+      /* -1 when resting at the far right (last card can't reach the edge): wrap to 0 */
+      const current = Array.from(carousel.children).findIndex(
+        (_, i) => Math.abs(cardLeft(i) - carousel.scrollLeft) < 8
+      );
+      const next = current < 0 ? 0 : (current + 1) % featured.length;
+      carousel.scrollTo({ left: cardLeft(next), behavior: 'smooth' });
     }, AUTOPLAY_INTERVAL);
 
-    return () => window.clearInterval(timer);
-  }, [featured.length]);
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+      carousel.removeEventListener('pointerdown', takeOver);
+      carousel.removeEventListener('touchstart', takeOver);
+      carousel.removeEventListener('wheel', takeOver);
+    };
+  }, [featured.length, cardLeft]);
 
-  /* ── Sync active index to scroll position ── */
+  /* ── Dots follow the card nearest the left edge ── */
   useEffect(() => {
     const carousel = carouselRef.current;
     if (!carousel) return;
 
     const handleScroll = () => {
-      const newIndex = Math.round(
-        carousel.scrollLeft / carousel.clientWidth
-      );
-      if (newIndex >= 0 && newIndex < featured.length) {
-        setActiveIndex(newIndex);
+      let nearest = 0;
+      let best = Infinity;
+      for (let i = 0; i < carousel.children.length; i++) {
+        const d = Math.abs(cardLeft(i) - carousel.scrollLeft);
+        if (d < best) {
+          best = d;
+          nearest = i;
+        }
       }
+      /* At the far right the last card may not reach the left edge. */
+      if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 2) {
+        nearest = carousel.children.length - 1;
+      }
+      setActiveIndex(nearest);
     };
 
     carousel.addEventListener('scroll', handleScroll, { passive: true });
-    return () =>
-      carousel.removeEventListener('scroll', handleScroll);
-  }, [featured.length]);
+    return () => carousel.removeEventListener('scroll', handleScroll);
+  }, [cardLeft]);
 
-  const scrollToIndex = useCallback((index: number) => {
-    const carousel = carouselRef.current;
-    if (!carousel) return;
-    carousel.scrollTo({
-      left: index * carousel.clientWidth,
-      behavior: 'smooth',
-    });
-    setActiveIndex(index);
-  }, []);
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const carousel = carouselRef.current;
+      if (!carousel) return;
+      userTookOver.current = true;
+      carousel.scrollTo({ left: cardLeft(index), behavior: 'smooth' });
+    },
+    [cardLeft]
+  );
 
   return (
     <section className="relative bg-background pt-20 lg:pt-28 pb-16 lg:pb-24 px-6 lg:px-8 xl:px-12">
@@ -107,13 +151,16 @@ export function Testimonials() {
           </Link>
         </div>
 
-        {/* ═══ Cards — full-width snap on mobile, grid on desktop ═══ */}
-        <div
+        {/* ═══ Cards — swipe carousel on phones (next card peeks in), grid from md ═══ */}
+        <motion.div
           ref={carouselRef}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-60px' }}
           className="
-            flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-0 md:gap-6
-            overflow-x-auto md:overflow-visible
-            snap-x snap-mandatory md:snap-none
+            flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6
+            overflow-x-auto md:overflow-visible overscroll-x-contain
+            snap-x snap-mandatory md:snap-none scroll-px-6 md:scroll-px-0
             pb-4 md:pb-0
             scrollbar-hide
             -mx-6 px-6 md:mx-0 md:px-0
@@ -122,12 +169,7 @@ export function Testimonials() {
           {featured.map((testimonial, index) => (
             <div
               key={testimonial.id}
-              className="
-                flex-shrink-0 basis-full
-                pr-4 last:pr-0
-                md:pr-0 md:basis-auto md:w-auto
-                snap-start md:snap-align-none
-              "
+              className="flex shrink-0 w-[86%] sm:w-[70%] snap-start snap-always md:w-auto [&>*]:w-full"
             >
               <TestimonialCard
                 testimonial={testimonial}
@@ -135,7 +177,7 @@ export function Testimonials() {
               />
             </div>
           ))}
-        </div>
+        </motion.div>
 
         {/* ═══ Dot indicators — mobile only ═══ */}
         <div className="md:hidden mt-6 flex items-center justify-center gap-2">
