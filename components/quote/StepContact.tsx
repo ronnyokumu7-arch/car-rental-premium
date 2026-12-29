@@ -273,7 +273,7 @@ function DeliveryOption({
       whileTap={{ scale: 0.98 }}
       className={`
         group relative flex items-start gap-3.5
-        p-4 rounded-xl border text-left max-sm:-mx-4 max-sm:px-[15px]
+        p-4 rounded-2xl border text-left max-sm:-mx-4 max-sm:px-[15px]
         transition-all duration-300 ease-lux
         focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
         ${

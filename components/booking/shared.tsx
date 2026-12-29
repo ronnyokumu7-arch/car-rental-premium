@@ -78,7 +78,7 @@ export function PillButton({
         inline-flex items-center justify-center
         min-w-[48px] h-[46px] px-4
         text-sm font-medium
-        rounded-md border
+        rounded-lg border
         transition-all duration-200 ease-lux
         focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
         ${

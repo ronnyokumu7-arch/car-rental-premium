@@ -115,7 +115,7 @@ export function UpdatesContent() {
                   type="button"
                   onClick={() => setActiveCategory(cat)}
                   aria-pressed={isActive}
-                  className={`group inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] rounded-full border transition-all duration-300 ease-lux focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2 ${
+                  className={`group inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] rounded-lg border transition-all duration-300 ease-lux focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2 ${
                     isActive
                       ? 'bg-obsidian-900 border-obsidian-900 text-white shadow-[0_4px_12px_rgba(14,14,16,0.15)]'
                       : 'bg-surface border-border text-ink-muted hover:border-copper-500/40 hover:text-ink'
@@ -175,7 +175,7 @@ function EmptyState({
       <button
         type="button"
         onClick={onClear}
-        className="inline-flex items-center justify-center px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink border border-border rounded-full hover:border-copper-500/60 hover:text-copper-600 transition-all duration-300 ease-lux"
+        className="btn btn-secondary"
       >
         Show all posts
       </button>

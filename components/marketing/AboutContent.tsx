@@ -493,13 +493,13 @@ export function AboutContent() {
                   href={CONTACT.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-between gap-4 px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink border border-border rounded-lg hover:border-copper-500/50 hover:bg-copper-500/[0.04] transition-all duration-300 ease-lux"
+                  className="btn btn-secondary group"
                 >
-                  <span>Get directions</span>
+                  Get directions
                   <ArrowRight
                     size={14}
                     strokeWidth={2.5}
-                    className="text-ink-subtle transition-all duration-300 ease-lux group-hover:text-copper-600 group-hover:translate-x-0.5"
+                    className="btn-arrow btn-arrow-right"
                   />
                 </a>
               </div>
@@ -538,7 +538,7 @@ function Differentiator({
       }}
       className="group bg-surface border border-border rounded-2xl p-6 max-sm:-mx-4 max-sm:px-[15px] transition-all duration-500 ease-lux hover:border-copper-500/40 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.08)]"
     >
-      <div className="w-11 h-11 rounded-xl bg-copper-500/[0.10] border border-copper-500/25 flex items-center justify-center mb-5 text-copper-600 transition-transform duration-500 ease-lux group-hover:scale-105">
+      <div className="w-11 h-11 rounded-lg bg-copper-500/[0.10] border border-copper-500/25 flex items-center justify-center mb-5 text-copper-600 transition-transform duration-500 ease-lux group-hover:scale-105">
         {icon}
       </div>
       <h3 className="font-display text-lg text-ink mb-2 leading-tight tracking-[-0.005em]">

@@ -104,27 +104,13 @@ export default function NotFound() {
         {/* Primary CTA */}
         <Link
           href="/vehicles"
-          className="group relative inline-flex items-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
-          style={{
-            backgroundImage:
-              'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-            boxShadow:
-              '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 28px rgb(var(--accent-500) / 0.32)',
-          }}
+          className="btn btn-primary group"
         >
-          <span className="relative z-10">Explore the fleet</span>
+          Explore the fleet
           <ArrowRight
             size={14}
             strokeWidth={2.5}
-            className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-1"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-            style={{
-              background:
-                'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-            }}
+            className="btn-arrow btn-arrow-right"
           />
         </Link>
 
@@ -159,7 +145,7 @@ function QuickLink({
   return (
     <Link
       href={href}
-      className="group flex items-center justify-center gap-2.5 px-5 py-4 bg-white/[0.03] border border-white/[0.10] rounded-xl hover:border-copper-500/40 hover:bg-white/[0.05] transition-all duration-300 ease-lux"
+      className="group flex items-center justify-center gap-2.5 px-5 py-4 bg-white/[0.03] border border-white/[0.10] rounded-lg hover:border-copper-500/40 hover:bg-white/[0.05] transition-all duration-300 ease-lux"
     >
       <span className="text-copper-400 transition-transform duration-300 ease-lux group-hover:scale-110">
         {icon}

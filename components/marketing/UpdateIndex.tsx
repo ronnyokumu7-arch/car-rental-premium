@@ -120,7 +120,7 @@ function IndexRow({
         href={`/updates/${post.slug}`}
         className={`
           group flex items-start gap-4 py-5 border-b last:border-b-0
-          transition-colors duration-300 rounded-sm
+          transition-colors duration-300 rounded-md
           focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
           ${
             isDark

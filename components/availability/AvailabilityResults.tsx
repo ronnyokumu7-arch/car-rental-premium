@@ -134,7 +134,7 @@ function ResultCard({
           </div>
         )}
         <span
-          className={`absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${style.chip}`}
+          className={`absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-semibold ${style.chip}`}
         >
           <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
           {style.label(item.available)}
@@ -189,7 +189,7 @@ function ResultCard({
             <button
               type="button"
               onClick={onChoose}
-              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 rounded-lg border border-border-strong text-[11px] font-semibold uppercase tracking-[0.14em] text-ink hover:border-copper-500 hover:text-copper-600 transition-colors"
+              className="btn btn-secondary btn-sm shrink-0"
             >
               <CalendarClock size={14} aria-hidden="true" />
               Ask about it
@@ -198,15 +198,10 @@ function ResultCard({
             <button
               type="button"
               onClick={onChoose}
-              className="shrink-0 group/btn inline-flex items-center gap-2 h-11 px-5 rounded-lg text-[11px] font-semibold uppercase tracking-[0.14em] text-on-accent transition-all duration-300 ease-lux hover:-translate-y-0.5"
-              style={{
-                backgroundImage:
-                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                boxShadow: '0 6px 20px rgb(var(--accent-500) / 0.28)',
-              }}
+              className="btn btn-primary btn-sm shrink-0"
             >
               Request
-              <ArrowRight size={14} strokeWidth={2.5} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+              <ArrowRight size={14} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
             </button>
           )}
         </div>

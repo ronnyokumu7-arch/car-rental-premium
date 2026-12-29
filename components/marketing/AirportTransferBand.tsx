@@ -161,27 +161,13 @@ export function AirportTransferBand() {
               {/* CTA */}
               <Link
                 href="/quote?service=airport-transfer"
-                className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                  boxShadow:
-                    '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-                }}
+                className="btn btn-primary btn-block group"
               >
-                <span className="relative z-10">Schedule a Transfer</span>
+                Schedule a Transfer
                 <ArrowRight
                   size={14}
                   strokeWidth={2.5}
-                  className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-0.5"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-                  style={{
-                    background:
-                      'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-                  }}
+                  className="btn-arrow btn-arrow-right"
                 />
               </Link>
             </div>

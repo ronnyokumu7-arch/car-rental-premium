@@ -217,7 +217,7 @@ function EmptyState({ onClear }: { onClear: () => void }) {
       <button
         type="button"
         onClick={onClear}
-        className="inline-flex items-center justify-center px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink border border-border rounded-md hover:border-copper-500/60 hover:text-copper-600 transition-all duration-300 ease-lux"
+        className="btn btn-secondary"
       >
         Clear All Filters
       </button>

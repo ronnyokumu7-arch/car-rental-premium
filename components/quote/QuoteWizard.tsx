@@ -488,14 +488,7 @@ export function QuoteWizard() {
             type="button"
             onClick={goBack}
             disabled={step === 1 || submitting}
-            className={`
-              shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] rounded-md transition-all duration-300 ease-lux
-              ${
-                step === 1 || submitting
-                  ? 'text-ink-subtle cursor-not-allowed'
-                  : 'text-ink border border-border hover:border-copper-500/50 hover:text-copper-600 bg-surface'
-              }
-            `}
+            className="btn btn-secondary shrink-0 px-4 sm:px-5"
           >
             <ArrowLeft size={14} strokeWidth={2.5} />
             <span className="hidden sm:inline">Back</span>
@@ -517,31 +510,10 @@ export function QuoteWizard() {
               type="button"
               onClick={goNext}
               disabled={!canAdvance}
-              className={`
-                shrink-0 group relative inline-flex items-center gap-2 px-5 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] rounded-md overflow-hidden transition-all duration-300 ease-lux
-                ${
-                  canAdvance
-                    ? 'text-on-accent hover:-translate-y-0.5'
-                    : 'text-ink-subtle bg-surface-sunken border border-border cursor-not-allowed'
-                }
-              `}
-              style={
-                canAdvance
-                  ? {
-                      backgroundImage:
-                        'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                      boxShadow:
-                        '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-                    }
-                  : undefined
-              }
+              className={`btn shrink-0 px-5 sm:px-8 ${canAdvance ? 'btn-primary' : 'btn-secondary'}`}
             >
-              <span className="relative z-10">Continue</span>
-              <ArrowRight
-                size={14}
-                strokeWidth={2.5}
-                className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-0.5"
-              />
+              Continue
+              <ArrowRight size={14} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
             </button>
           ) : (
             <button
@@ -549,42 +521,17 @@ export function QuoteWizard() {
               form="quote-submit-form"
               disabled={submitting}
               onClick={() => setSubmitting(true)}
-              className={`
-                shrink-0 group relative inline-flex items-center gap-2 px-5 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-md overflow-hidden transition-all duration-300 ease-lux
-                ${
-                  submitting
-                    ? 'opacity-70 cursor-wait'
-                    : 'hover:-translate-y-0.5'
-                }
-              `}
-              style={{
-                backgroundImage:
-                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                boxShadow:
-                  '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-              }}
+              className="btn btn-primary shrink-0 px-5 sm:px-8"
             >
               {submitting ? (
                 <>
                   <span className="inline-block w-4 h-4 border-2 border-obsidian-950/30 border-t-obsidian-950 rounded-full animate-spin" />
-                  <span className="relative z-10">Sending…</span>
+                  Sending…
                 </>
               ) : (
                 <>
-                  <span className="relative z-10">Send</span>
-                  <ArrowRight
-                    size={14}
-                    strokeWidth={2.5}
-                    className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-0.5"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-                    style={{
-                      background:
-                        'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-                    }}
-                  />
+                  Send
+                  <ArrowRight size={14} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
                 </>
               )}
             </button>
@@ -668,7 +615,7 @@ function ProgressBar({
                 disabled={!isClickable}
                 aria-current={isActive ? 'step' : undefined}
                 className={`
-                  flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full
+                  flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg
                   text-[11px] font-semibold uppercase tracking-[0.14em]
                   transition-all duration-300 ease-lux
                   ${
@@ -765,15 +712,9 @@ function QuoteSuccess({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-md overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
-            style={{
-              backgroundImage:
-                'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-              boxShadow:
-                '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-            }}
+            className="btn btn-primary group"
           >
-            <span className="relative z-10">
+            <span>
               {delivery === 'email'
                 ? 'Also send via WhatsApp'
                 : 'Send via WhatsApp'}
@@ -781,7 +722,7 @@ function QuoteSuccess({
             <ArrowRight
               size={14}
               strokeWidth={2.5}
-              className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-0.5"
+              className="btn-arrow btn-arrow-right"
             />
           </a>
         )}

@@ -46,7 +46,7 @@ export function AboutSnapshot() {
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
-          <div className="absolute left-5 bottom-5 rounded-xl bg-obsidian-950/80 backdrop-blur px-4 py-3 text-white">
+          <div className="absolute left-5 bottom-5 rounded-lg bg-obsidian-950/80 backdrop-blur px-4 py-3 text-white">
             <p className="font-display text-2xl leading-none">{fleetSize}</p>
             <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">cars in the fleet</p>
           </div>
@@ -73,7 +73,7 @@ export function AboutSnapshot() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 mb-8">
             {promises.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
-                <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-copper-50 text-copper-600 shrink-0">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-copper-50 text-copper-600 shrink-0">
                   <Icon size={18} strokeWidth={2} aria-hidden="true" />
                 </span>
                 <span>

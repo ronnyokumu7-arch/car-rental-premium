@@ -37,16 +37,17 @@ export const CONTACT = {
   },
 
   /* ── Maps ──
-     Coordinates: -1.2776425, 36.9554776 (Royride Car Hire Ltd., Utawala)
+     Coordinates: -1.2776374, 36.9580253: The Bus Bistro-Utawala's Google pin,
+     which Royride shares (not the map's view centre).
      `mapEmbedUrl` is what the <iframe> loads.
      `directionsUrl` is what the "Get Directions" button opens.
      `shareUrl` is the short link for sharing.
   */
   mapEmbedUrl:
-    'https://www.google.com/maps?q=-1.2776425,36.9554776&z=17&output=embed',
+    'https://www.google.com/maps?q=-1.2776374,36.9580253&z=17&output=embed',
 
   directionsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=-1.2776425,36.9554776',
+    'https://www.google.com/maps/dir/?api=1&destination=-1.2776374,36.9580253',
 
   shareUrl: 'https://maps.app.goo.gl/MwewVWCk5ACe9r9w9',
 } as const;

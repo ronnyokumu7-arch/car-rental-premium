@@ -39,8 +39,8 @@ export const LOCATIONS: Location[] = [
     region: 'Eastern Bypass',
     popular: true,
     // Royride HQ — matches CONTACT.address coords
-    lat: -1.2776425,
-    lng: 36.9554776,
+    lat: -1.2776374,
+    lng: 36.9580253,
   },
   {
     value: 'jkia',

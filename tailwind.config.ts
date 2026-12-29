@@ -82,6 +82,14 @@ const config: Config = {
         mono:    ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
 
+      /* ── Corner scale: one size per kind of thing ──
+         rounded-md   8px   small parts: tags, badges, icon tiles, menu rows
+         rounded-lg  12px   everything you press or type in: buttons (.btn),
+                            inputs, selects, toggles, filter chips
+         rounded-2xl 20px   cards and boxes
+         rounded-3xl 28px   large panels: sheets, dialogs, the hero search panel
+         rounded-full       only dots, avatars and round icon-only buttons
+         sm and xl are left for old code; don't use them in new work.  */
       borderRadius: {
         sm:  '0.25rem',
         md:  '0.5rem',

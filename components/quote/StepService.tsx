@@ -112,7 +112,7 @@ export function StepService({
               {/* Icon */}
               <div
                 className={`
-                  flex items-center justify-center w-12 h-12 rounded-xl mb-6
+                  flex items-center justify-center w-12 h-12 rounded-lg mb-6
                   transition-all duration-300 ease-lux
                   ${
                     isActive

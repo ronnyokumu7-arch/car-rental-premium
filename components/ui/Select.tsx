@@ -465,7 +465,7 @@ function DesktopMenu({
         z-[200]
         bg-surface
         border border-border
-        rounded-xl
+        rounded-lg
         overflow-hidden
         shadow-[0_12px_32px_rgba(14,14,16,0.12),0_32px_64px_rgba(14,14,16,0.14)]
       "
@@ -830,7 +830,7 @@ function HintBadge({
           inline-flex items-center
           ${small ? 'text-[10px] px-2 py-0.5' : 'text-[10px] px-2 py-0.5'}
           font-semibold tracking-wide
-          rounded-full
+          rounded-md
           bg-copper-500/[0.10]
           border border-copper-500/25
           text-copper-700

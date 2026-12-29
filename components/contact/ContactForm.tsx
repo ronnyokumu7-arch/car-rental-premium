@@ -373,34 +373,20 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-5 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
-      style={{
-        backgroundImage:
-          'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-        boxShadow:
-          '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-      }}
+      className="btn btn-primary btn-block group"
     >
       {pending ? (
         <>
           <span className="inline-block w-4 h-4 border-2 border-obsidian-950/30 border-t-obsidian-950 rounded-full animate-spin" />
-          <span className="relative z-10">Sending…</span>
+          Sending…
         </>
       ) : (
         <>
-          <span className="relative z-10">Send Enquiry</span>
+          Send Enquiry
           <ArrowRight
             size={16}
             strokeWidth={2.5}
-            className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-1"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-            style={{
-              background:
-                'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-            }}
+            className="btn-arrow btn-arrow-right"
           />
         </>
       )}

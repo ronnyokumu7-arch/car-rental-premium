@@ -126,9 +126,6 @@ export function ContactInfo() {
             {BRAND.fullName}
           </p>
           <p className="text-sm text-ink-muted">
-            {CONTACT.address.line1}
-          </p>
-          <p className="text-sm text-ink-muted">
             {CONTACT.address.city}
           </p>
           <p className="text-xs text-ink-subtle pt-1.5">

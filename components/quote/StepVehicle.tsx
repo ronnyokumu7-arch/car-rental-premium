@@ -424,7 +424,7 @@ export function StepVehicle({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-2 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink border border-border rounded-full hover:border-copper-500/60 hover:text-copper-600 transition-all duration-300 ease-lux"
+            className="btn btn-secondary"
           >
             Clear filters
           </button>
@@ -601,15 +601,9 @@ function MobileFilterSheet({
           <button
             type="button"
             onClick={onClose}
-            className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
-            style={{
-              backgroundImage:
-                'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-              boxShadow:
-                '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-            }}
+            className="btn btn-primary btn-block group"
           >
-            <span className="relative z-10">Show results</span>
+            Show results
           </button>
         </div>
       </motion.div>
@@ -653,7 +647,7 @@ function VehicleOption({
       className={`
         group relative w-full text-left
         flex items-start gap-4
-        p-4 sm:p-5 rounded-xl border max-sm:-mx-4 max-sm:px-[15px]
+        p-4 sm:p-5 rounded-2xl border max-sm:-mx-4 max-sm:px-[15px]
         transition-all duration-300 ease-lux
         focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
         ${

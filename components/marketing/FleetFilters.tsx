@@ -433,7 +433,7 @@ function FilterGroup({
                 inline-flex items-center justify-center
                 h-10 px-4
                 text-xs font-medium uppercase tracking-wider
-                rounded-md border
+                rounded-lg border
                 transition-all duration-200 ease-lux
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
                 ${

@@ -268,7 +268,7 @@ export function StepDetails(props: StepDetailsProps) {
                     aria-pressed={isActive}
                     className={`
                       group relative flex flex-col items-start text-left
-                      px-4 py-3 rounded-md border
+                      px-4 py-3 rounded-lg border
                       transition-all duration-200 ease-lux
                       focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
                       ${
@@ -292,7 +292,7 @@ export function StepDetails(props: StepDetailsProps) {
             </div>
 
             {/* Mobile: pill switch */}
-            <div className="sm:hidden inline-flex items-center p-1 bg-surface-sunken border border-border rounded-full">
+            <div className="sm:hidden inline-flex items-center p-1 bg-surface-sunken border border-border rounded-lg">
               {DIRECTIONS.map((d) => {
                 const isActive = direction === d.value;
                 return (
@@ -302,7 +302,7 @@ export function StepDetails(props: StepDetailsProps) {
                     onClick={() => setDirection(d.value)}
                     aria-pressed={isActive}
                     className={`
-                      px-5 py-2 text-sm font-semibold rounded-full
+                      px-5 py-2 text-sm font-semibold rounded-md
                       transition-all duration-300 ease-lux
                       focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
                       ${

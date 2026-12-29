@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { CreditCard, MessageCircle, Phone, Star, CarFront, CalendarCheck } from 'lucide-react';
+import { ArrowUpRight, CreditCard, MessageCircle, Phone, Star, CarFront, CalendarCheck } from 'lucide-react';
 import { AvailabilitySearchForm } from '../booking/AvailabilitySearchForm';
 import { CONTACT } from '../../lib/contact';
 import { BRAND } from '@/lib/constants';
@@ -95,24 +95,20 @@ export function Hero() {
             ))}
           </ul>
 
-          {/* Phones: quick routes before the availability box, one under the other */}
-          <div className="mt-8 flex flex-col gap-3 lg:hidden">
-            <a
-              href="/quote"
-              className="w-full inline-flex items-center justify-center h-12 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent"
-              style={{ backgroundImage: 'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)' }}
-            >
+          {/* Quick routes: one under the other on phones, side by side on computers */}
+          <div className="mt-8 flex flex-col gap-3 lg:mt-10 lg:flex-row">
+            <a href="/quote" className="btn btn-primary btn-block lg:w-auto">
               Get a quote
+              <ArrowUpRight size={14} strokeWidth={2.5} className="btn-arrow" aria-hidden="true" />
             </a>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="w-full inline-flex items-center justify-center gap-2 h-12 px-4 rounded-lg border border-white/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
+              className="btn btn-secondary-dark btn-block lg:w-auto"
             >
               <MessageCircle size={15} strokeWidth={2.25} aria-hidden="true" />
-              WhatsApp
+              Chat on WhatsApp
             </a>
           </div>
         </div>
@@ -157,24 +153,16 @@ export function Hero() {
           <AvailabilitySearchForm />
         </div>
 
-        {/* Desktop: a quiet way to talk instead */}
+        {/* Desktop: the number itself, so people can dial it from their phone */}
         <div className="relative hidden lg:flex items-center justify-between gap-4 px-12 xl:px-14 py-5 border-t border-border bg-surface-sunken/60 text-[12px] text-ink-muted">
           <span>Prefer to talk to someone?</span>
-          <span className="flex items-center gap-5">
-            <a href={`tel:${BRAND.phones[0].replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 text-ink hover:text-copper-600 transition-colors">
-              <Phone size={13} strokeWidth={2.25} aria-hidden="true" />
-              Call
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink hover:text-copper-600 transition-colors"
-            >
-              <MessageCircle size={13} strokeWidth={2.25} aria-hidden="true" />
-              WhatsApp
-            </a>
-          </span>
+          <a
+            href={`tel:${BRAND.phones[0].replace(/\s/g, '')}`}
+            className="inline-flex items-center gap-2 text-ink font-semibold tabular-nums tracking-wide hover:text-copper-600 transition-colors"
+          >
+            <Phone size={13} strokeWidth={2.25} aria-hidden="true" />
+            {BRAND.phones[0]}
+          </a>
         </div>
       </div>
     </section>

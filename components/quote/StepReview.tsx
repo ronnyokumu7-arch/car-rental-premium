@@ -113,7 +113,7 @@ export function StepReview({ request, breakdown }: StepReviewProps) {
               )}
             </div>
 
-            <div className="shrink-0 flex items-center justify-center w-11 h-11 rounded-xl bg-copper-500/[0.10] border border-copper-500/25 text-copper-600">
+            <div className="shrink-0 flex items-center justify-center w-11 h-11 rounded-lg bg-copper-500/[0.10] border border-copper-500/25 text-copper-600">
               <Check size={18} strokeWidth={2.5} />
             </div>
           </div>

@@ -182,40 +182,76 @@
    BUTTONS — the "expensive" feel comes from here
    ═════════════════════════════════════════════════════════════ */
 @layer components {
+  /* ── The site's one button ──
+     Corners: rounded-lg (12px), the same as inputs. See the radius
+     scale in tailwind.config.ts.
+     Hover: lifts 2px, the glow grows, a light sweeps across (primary),
+     and a trailing .btn-arrow nudges up and right.
+     Use on <a>, <Link> or <button>:
+       btn btn-primary            gradient, the main action
+       btn btn-secondary          outline on light backgrounds
+       btn btn-secondary-dark     outline on dark backgrounds
+       + btn-sm (smaller), btn-block (full width)                 */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-[0.14em] whitespace-nowrap select-none transition-all duration-300 ease-lux disabled:opacity-50 disabled:pointer-events-none;
+    @apply relative isolate overflow-hidden inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-lg border border-transparent text-xs font-semibold uppercase tracking-[0.16em] leading-none whitespace-nowrap select-none ease-lux;
+    transition-property: transform, box-shadow, background-color, border-color, color;
+    transition-duration: 300ms;
   }
+  .btn:hover { @apply -translate-y-0.5; }
+  .btn:active { @apply translate-y-0; }
+  .btn:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+  .btn:disabled, .btn[aria-disabled='true'] { @apply opacity-70 pointer-events-none; }
+  .btn-sm { @apply h-11 px-4 text-[11px] gap-2; }
+  .btn-block { @apply w-full; }
 
-  /* Primary — obsidian slab with copper sheen on hover */
+  .btn .btn-arrow { @apply shrink-0 transition-transform duration-300 ease-lux; }
+  .btn:hover .btn-arrow { transform: translate(2px, -2px); }
+  .btn:hover .btn-arrow-right { transform: translateX(3px); }
+
+  /* Primary — brand gradient, glow, light sweep */
   .btn-primary {
-    @apply btn px-8 py-4 text-xs text-ink-inverted bg-obsidian-900 rounded-sm;
-    box-shadow: 0 1px 2px rgba(14,14,16,0.06), 0 8px 24px rgba(14,14,16,0.10);
-  }
-  .btn-primary:hover {
-    @apply bg-obsidian-800 -translate-y-0.5;
-    box-shadow: 0 2px 4px rgba(14,14,16,0.08), 0 12px 32px rgba(14,14,16,0.16);
-  }
-  .btn-primary:active { @apply translate-y-0; }
-
-  /* Copper — the CTA hero button */
-  .btn-copper {
-    @apply btn px-8 py-4 text-xs text-white rounded-sm;
-    background-image: linear-gradient(135deg, rgb(var(--accent-400)) 0%, rgb(var(--accent-500)) 55%, rgb(var(--accent-600)) 100%);
+    @apply text-on-accent;
+    background-image: linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%);
+    background-origin: border-box;
     box-shadow: 0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28);
   }
-  .btn-copper:hover {
-    @apply -translate-y-0.5;
-    box-shadow: 0 2px 4px rgb(var(--accent-600) / 0.28), 0 14px 36px rgb(var(--accent-500) / 0.38);
+  .btn-primary:hover {
+    box-shadow: 0 2px 4px rgb(var(--accent-600) / 0.26), 0 14px 34px rgb(var(--accent-500) / 0.36);
   }
-  .btn-copper:active { @apply translate-y-0; }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary:hover::after { transform: translateX(100%); }
 
-  /* Secondary — outlined, flips on hover */
+  /* Secondary — outline that warms to the brand colour */
   .btn-secondary {
-    @apply btn px-8 py-4 text-xs text-ink bg-transparent border rounded-sm;
+    color: var(--ink);
+    background-color: var(--surface);
     border-color: var(--border-strong);
   }
   .btn-secondary:hover {
-    @apply bg-obsidian-900 text-ink-inverted border-obsidian-900 -translate-y-0.5;
+    border-color: rgb(var(--accent-500) / 0.7);
+    background-color: rgb(var(--accent-500) / 0.06);
+    box-shadow: 0 10px 26px rgb(14 14 16 / 0.08);
+  }
+  .btn-secondary-dark {
+    @apply text-white bg-white/[0.03] border-white/15;
+  }
+  .btn-secondary-dark:hover {
+    border-color: rgb(var(--accent-400) / 0.7);
+    background-color: rgb(var(--accent-500) / 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn .btn-arrow, .btn-primary::after { transition: none; }
+    .btn:hover, .btn:hover .btn-arrow { transform: none; }
   }
 
   /* Ghost — subtle text-only */
@@ -247,7 +283,7 @@
     color: var(--ink);
     background-color: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
@@ -308,7 +344,7 @@
   }
 
   .seat-pill {
-    @apply inline-flex items-center justify-center min-w-[44px] h-[46px] px-3 text-sm font-medium rounded-sm transition-all duration-200 cursor-pointer;
+    @apply inline-flex items-center justify-center min-w-[44px] h-[46px] px-3 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer;
     color: var(--ink-muted);
     background: var(--surface);
     border: 1px solid var(--border);

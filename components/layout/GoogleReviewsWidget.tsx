@@ -162,9 +162,9 @@ export function GoogleReviewsWidget() {
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => setOpen(true)}
                 aria-label="See Google reviews"
-                className="group relative flex items-center gap-3 pl-2 pr-4 py-2 bg-obsidian-950 border border-white/12 rounded-full shadow-[0_8px_24px_rgba(14,14,16,0.32)] hover:border-copper-400/60 hover:-translate-y-0.5 transition-all duration-300 ease-lux"
+                className="group relative flex items-center gap-3 pl-2 pr-4 py-2 bg-obsidian-950 border border-white/12 rounded-lg shadow-[0_8px_24px_rgba(14,14,16,0.32)] hover:border-copper-400/60 hover:-translate-y-0.5 transition-all duration-300 ease-lux"
               >
-                <span className="absolute inset-0 rounded-full pointer-events-none">
+                <span className="absolute inset-0 rounded-lg pointer-events-none">
                   <motion.span
                     animate={{
                       boxShadow: [
@@ -177,7 +177,7 @@ export function GoogleReviewsWidget() {
                       repeat: Infinity,
                       ease: 'easeOut',
                     }}
-                    className="absolute inset-0 rounded-full"
+                    className="absolute inset-0 rounded-lg"
                   />
                 </span>
 

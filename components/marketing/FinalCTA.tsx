@@ -157,19 +157,15 @@ export function FinalCTA() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white border border-white/15 rounded-full hover:border-copper-400/70 hover:bg-copper-500/[0.06] transition-all duration-300 ease-lux"
+            className="btn btn-secondary-dark btn-sm"
           >
             <MessageCircle
               size={13}
               strokeWidth={2.5}
               className="text-copper-400"
             />
-            <span>Prefer WhatsApp</span>
-            <ArrowRight
-              size={12}
-              strokeWidth={2.5}
-              className="text-white/50 transition-all duration-300 ease-lux group-hover:text-copper-300 group-hover:translate-x-0.5"
-            />
+            Prefer WhatsApp
+            <ArrowRight size={12} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
           </a>
         </motion.div>
       </div>
@@ -215,7 +211,7 @@ function PathCard({
     >
       {/* Icon */}
       <div className="mb-6">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-copper-500/[0.10] border border-copper-500/25 text-copper-300">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-copper-500/[0.10] border border-copper-500/25 text-copper-300">
           <Icon size={20} strokeWidth={2} />
         </div>
       </div>
@@ -238,42 +234,10 @@ function PathCard({
       {/* CTA */}
       <Link
         href={path.href}
-        className={
-          isPrimary
-            ? 'group/cta relative inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5'
-            : 'group/cta inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white border border-white/15 rounded-lg hover:border-copper-400/60 hover:bg-copper-500/[0.05] transition-all duration-300 ease-lux hover:-translate-y-0.5'
-        }
-        style={
-          isPrimary
-            ? {
-                backgroundImage:
-                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                boxShadow:
-                  '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-              }
-            : undefined
-        }
+        className={`btn btn-block ${isPrimary ? 'btn-primary' : 'btn-secondary-dark'}`}
       >
-        <span className="relative z-10">{path.cta}</span>
-        <ArrowRight
-          size={14}
-          strokeWidth={2.5}
-          className={
-            isPrimary
-              ? 'relative z-10 transition-transform duration-300 ease-lux group-hover/cta:translate-x-1'
-              : 'text-white/60 transition-all duration-300 ease-lux group-hover/cta:text-copper-300 group-hover/cta:translate-x-0.5'
-          }
-        />
-        {isPrimary && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -translate-x-full group-hover/cta:translate-x-full transition-transform duration-700 ease-lux"
-            style={{
-              background:
-                'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-            }}
-          />
-        )}
+        {path.cta}
+        <ArrowRight size={14} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
       </Link>
     </motion.div>
   );

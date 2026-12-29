@@ -31,16 +31,11 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="group relative w-full inline-flex items-center justify-center gap-2 h-[52px] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
-      style={{
-        backgroundImage:
-          'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-        boxShadow: '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 28px rgb(var(--accent-500) / 0.32)',
-      }}
+      className="btn btn-primary btn-block group"
     >
       {pending ? 'Sending…' : 'Send request'}
       {!pending && (
-        <ArrowRight size={15} strokeWidth={2.5} className="transition-transform duration-300 ease-lux group-hover:translate-x-1" />
+        <ArrowRight size={15} strokeWidth={2.5} className="btn-arrow btn-arrow-right" />
       )}
     </button>
   );
@@ -80,7 +75,7 @@ export function RequestDetailsForm({
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 w-full h-[48px] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-ink border border-border-strong rounded-lg hover:border-copper-500 hover:text-copper-600 transition-colors duration-300"
+          className="btn btn-secondary btn-block"
         >
           <MessageCircle size={15} strokeWidth={2.25} aria-hidden="true" />
           Continue on WhatsApp

@@ -97,41 +97,27 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           <button
             type="button"
             onClick={reset}
-            className="group relative flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2"
-            style={{
-              backgroundImage:
-                'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-              boxShadow:
-                '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 28px rgb(var(--accent-500) / 0.32)',
-            }}
+            className="btn btn-primary group flex-1"
           >
             <RefreshCw
               size={14}
               strokeWidth={2.5}
-              className="relative z-10 transition-transform duration-500 ease-lux group-hover:rotate-180"
+              className="transition-transform duration-500 ease-lux group-hover:rotate-180"
             />
-            <span className="relative z-10">Try again</span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-              style={{
-                background:
-                  'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-              }}
-            />
+            Try again
           </button>
 
           {/* Go home */}
           <Link
             href="/"
-            className="group flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white border border-white/20 rounded-lg hover:border-copper-400/70 hover:bg-white/[0.03] transition-all duration-300 ease-lux hover:-translate-y-0.5"
+            className="btn btn-secondary-dark group flex-1"
           >
             <Home
               size={14}
               strokeWidth={2.5}
               className="text-copper-400 transition-colors duration-300 group-hover:text-copper-300"
             />
-            <span>Go home</span>
+            Go home
           </Link>
         </div>
 

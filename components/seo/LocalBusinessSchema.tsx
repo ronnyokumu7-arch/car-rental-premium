@@ -51,8 +51,8 @@ export function LocalBusinessSchema() {
 
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: -1.2776425,
-      longitude: 36.9554776,
+      latitude: -1.2776374,
+      longitude: 36.9580253,
     },
 
     hasMap: CONTACT.shareUrl,
@@ -93,8 +93,8 @@ export function LocalBusinessSchema() {
       '@type': 'GeoCircle',
       geoMidpoint: {
         '@type': 'GeoCoordinates',
-        latitude: -1.2776425,
-        longitude: 36.9554776,
+        latitude: -1.2776374,
+        longitude: 36.9580253,
       },
       geoRadius: '200000',
     },

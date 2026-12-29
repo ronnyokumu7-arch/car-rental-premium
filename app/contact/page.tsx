@@ -136,9 +136,6 @@ export default function ContactPage() {
                   {BRAND.fullName}
                 </p>
                 <p className="text-ink-muted font-light">
-                  {CONTACT.address.line1}
-                </p>
-                <p className="text-ink-muted font-light">
                   {CONTACT.address.city}
                 </p>
               </div>
@@ -159,28 +156,10 @@ export default function ContactPage() {
                   href={CONTACT.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                    boxShadow:
-                      '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-                  }}
+                  className="btn btn-primary btn-block"
                 >
-                  <span className="relative z-10">Get directions</span>
-                  <ArrowUpRight
-                    size={14}
-                    strokeWidth={2.5}
-                    className="relative z-10 transition-transform duration-300 ease-lux group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-                    style={{
-                      background:
-                        'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-                    }}
-                  />
+                  Get directions
+                  <ArrowUpRight size={14} strokeWidth={2.5} className="btn-arrow" />
                 </a>
 
                 <a
@@ -261,21 +240,7 @@ export default function ContactPage() {
                 <a
                   key={phone}
                   href={`tel:${phone.replace(/\s/g, '')}`}
-                  className={
-                    isPrimary
-                      ? 'group relative flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5'
-                      : 'group flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white border border-white/20 rounded-lg hover:border-copper-400/70 hover:bg-white/[0.03] transition-all duration-300 ease-lux hover:-translate-y-0.5'
-                  }
-                  style={
-                    isPrimary
-                      ? {
-                          backgroundImage:
-                            'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                          boxShadow:
-                            '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-                        }
-                      : undefined
-                  }
+                  className={`btn group flex-1 ${isPrimary ? 'btn-primary' : 'btn-secondary-dark'}`}
                 >
                   <Phone
                     size={13}
@@ -286,17 +251,7 @@ export default function ContactPage() {
                         : 'text-copper-400 transition-colors duration-300 group-hover:text-copper-300'
                     }
                   />
-                  <span className="relative z-10 tabular-nums">{phone}</span>
-                  {isPrimary && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-                      style={{
-                        background:
-                          'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-                      }}
-                    />
-                  )}
+                  <span className="tabular-nums">{phone}</span>
                 </a>
               );
             })}

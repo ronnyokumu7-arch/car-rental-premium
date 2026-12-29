@@ -193,26 +193,12 @@ export function Navbar() {
 
               <Link
                 href="/quote"
-                className="group relative inline-flex items-center gap-2 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent rounded-sm overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                  boxShadow:
-                    '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-                }}
+                className="btn btn-primary btn-sm group"
               >
-                <span className="relative z-10">Rent a Car</span>
+                Rent a Car
                 <ArrowUpRight
                   size={13}
-                  className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-                  style={{
-                    background:
-                      'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%)',
-                  }}
+                  className="btn-arrow"
                 />
               </Link>
             </div>
@@ -314,15 +300,10 @@ export function Navbar() {
 
             <Link
               href="/quote"
-              className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-on-accent rounded-sm overflow-hidden"
-              style={{
-                backgroundImage:
-                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                boxShadow: '0 8px 24px rgb(var(--accent-500) / 0.28)',
-              }}
+              className="btn btn-primary btn-block group"
             >
-              <span className="relative z-10">Get Your Quote</span>
-              <ArrowUpRight size={14} className="relative z-10" />
+              Get Your Quote
+              <ArrowUpRight size={14} className="btn-arrow" />
             </Link>
           </div>
         </div>

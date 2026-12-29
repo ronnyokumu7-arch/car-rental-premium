@@ -82,28 +82,9 @@ export function Footer() {
 
               <div className="flex flex-col sm:flex-row lg:justify-end items-stretch sm:items-center gap-3">
                 {/* Primary — Get a Quote */}
-                <Link
-                  href="/quote"
-                  className="group relative inline-flex items-center justify-center gap-3 pl-6 pr-2 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-on-accent rounded-full overflow-hidden transition-all duration-400 ease-lux hover:-translate-y-0.5"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
-                    boxShadow:
-                      '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
-                  }}
-                >
-                  <span className="relative z-10">Get a Quote</span>
-                  <span className="relative z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-obsidian-950 text-copper-300 transition-all duration-400 ease-lux group-hover:rotate-45">
-                    <ArrowUpRight size={14} strokeWidth={2.5} />
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-lux"
-                    style={{
-                      background:
-                        'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%)',
-                    }}
-                  />
+                <Link href="/quote" className="btn btn-primary">
+                  Get a Quote
+                  <ArrowUpRight size={14} strokeWidth={2.5} className="btn-arrow" />
                 </Link>
 
                 {/* Secondary — Chat on WhatsApp */}
@@ -111,12 +92,10 @@ export function Footer() {
                   href={`https://wa.me/${CONTACT.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-center gap-3 pl-6 pr-2 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-white border border-white/15 rounded-full transition-all duration-400 ease-lux hover:border-copper-400/70 hover:bg-copper-500/[0.08] hover:-translate-y-0.5"
+                  className="btn btn-secondary-dark"
                 >
-                  <span>Chat on WhatsApp</span>
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-copper-500 text-on-accent transition-all duration-400 ease-lux group-hover:bg-copper-400 group-hover:rotate-45">
-                    <ArrowUpRight size={14} strokeWidth={2.5} />
-                  </span>
+                  Chat on WhatsApp
+                  <ArrowUpRight size={14} strokeWidth={2.5} className="btn-arrow" />
                 </a>
               </div>
             </div>
