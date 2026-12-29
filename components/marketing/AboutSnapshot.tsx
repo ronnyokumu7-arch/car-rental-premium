@@ -63,7 +63,7 @@ export function AboutSnapshot() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-600 mb-4">Why Royride</p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-ink leading-[1.1] tracking-[-0.015em] mb-5">
             Built on trust.{' '}
-            <span className="italic font-light text-copper-700">Driven by detail.</span>
+            <span className="font-light text-copper-700">Driven by detail.</span>
           </h2>
           <p className="text-base lg:text-lg text-ink-muted leading-relaxed font-light mb-8 max-w-xl">
             Car rental for individuals, businesses and visitors across Nairobi. From economy saloons to the

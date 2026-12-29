@@ -79,7 +79,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         {/* Headline */}
         <h1 className="font-display text-white leading-[1.05] tracking-[-0.02em] mb-6 text-[clamp(2.5rem,6vw,4rem)]">
           We hit a{' '}
-          <span className="italic font-light text-copper-200">
+          <span className="font-light text-copper-200">
             detour.
           </span>
         </h1>

@@ -84,7 +84,7 @@ export function AirportTransferBand() {
             {/* Headline */}
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-[-0.02em] mb-6 max-w-2xl">
               Landing at{' '}
-              <span className="italic font-light text-copper-200">JKIA?</span>
+              <span className="font-light text-copper-200">JKIA?</span>
             </h2>
 
             {/* Subhead */}

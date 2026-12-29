@@ -73,7 +73,7 @@ export function UpdatesContent() {
           </p>
           <h1 className="font-display text-white leading-[1.02] tracking-[-0.025em] mb-8 text-[clamp(2.5rem,7vw,5rem)] max-w-3xl">
             From the road.{' '}
-            <span className="italic font-light text-copper-200">
+            <span className="font-light text-copper-200">
               Notes from Nairobi.
             </span>
           </h1>

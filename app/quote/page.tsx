@@ -63,7 +63,7 @@ function QuoteFallback() {
         </p>
         <h1 className="font-display text-white leading-[1.05] tracking-[-0.025em] mb-6 text-[clamp(2rem,5vw,3.5rem)] max-w-3xl">
           Build your quote{' '}
-          <span className="italic font-light text-copper-200">
+          <span className="font-light text-copper-200">
             in under a minute.
           </span>
         </h1>

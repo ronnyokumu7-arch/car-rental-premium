@@ -138,7 +138,7 @@ export default function PostPage({ params }: PageProps) {
           </h1>
 
           {post.heroHook && (
-            <p className="font-display text-lg lg:text-xl text-white/85 italic leading-relaxed max-w-2xl mb-10 border-l-2 border-copper-500/60 pl-5 tracking-[-0.005em]">
+            <p className="font-display text-lg lg:text-xl text-white/85 leading-relaxed max-w-2xl mb-10 border-l-2 border-copper-500/60 pl-5 tracking-[-0.005em]">
               {post.heroHook}
             </p>
           )}

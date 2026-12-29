@@ -71,7 +71,7 @@ export default function NotFound() {
         {/* Headline */}
         <h1 className="font-display text-white leading-[1.05] tracking-[-0.02em] mb-6 text-[clamp(2.5rem,6vw,4rem)]">
           This road{' '}
-          <span className="italic font-light text-copper-200">
+          <span className="font-light text-copper-200">
             doesn&apos;t exist.
           </span>
         </h1>

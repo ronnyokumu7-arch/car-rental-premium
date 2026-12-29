@@ -63,7 +63,7 @@ export function Hero() {
 
           <h1 className="font-display text-white leading-[1.02] mb-6 text-[clamp(2.5rem,5.2vw,4.75rem)] tracking-[-0.025em]">
             Car hire in Nairobi,{' '}
-            <span className="italic font-light text-copper-200">delivered to your door.</span>
+            <span className="font-light text-copper-200">delivered to your door.</span>
           </h1>
 
           <p className="text-base lg:text-lg text-white/70 max-w-xl mb-7 font-light leading-relaxed">
@@ -113,12 +113,12 @@ export function Hero() {
         {/* Right: the booking box */}
         <div
           id="request"
-          className="mt-[200px] lg:mt-0 scroll-mt-24 bg-surface rounded-2xl p-6 sm:p-7 shadow-[0_32px_80px_rgba(0,0,0,0.45)] border border-white/10"
+          className="mt-[150px] lg:mt-0 -mx-4 sm:mx-0 scroll-mt-24 bg-surface rounded-2xl px-[15px] py-6 sm:p-7 shadow-[0_32px_80px_rgba(0,0,0,0.45)] border border-white/10"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper-600 mb-1.5">
             Check availability
           </p>
-          <p className="font-display text-2xl text-ink tracking-[-0.015em] mb-5">Where and when do you need a car?</p>
+          <p className="font-display text-2xl text-ink tracking-[-0.015em] [text-wrap:balance] mb-5">Where and when do you need a car?</p>
           <CarRequestForm />
         </div>
       </div>

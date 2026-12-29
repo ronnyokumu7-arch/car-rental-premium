@@ -94,7 +94,7 @@ export function FinalCTA() {
           </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto">
             Two ways to{' '}
-            <span className="italic font-light text-copper-200">
+            <span className="font-light text-copper-200">
               drive away.
             </span>
           </h2>

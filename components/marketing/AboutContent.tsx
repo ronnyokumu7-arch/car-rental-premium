@@ -83,7 +83,7 @@ export function AboutContent() {
 
           <h1 className="font-display text-white leading-[1.02] tracking-[-0.025em] mb-8 text-[clamp(2.5rem,7vw,5rem)] max-w-4xl">
             Nairobi&apos;s trusted fleet,{' '}
-            <span className="italic font-light text-copper-200">
+            <span className="font-light text-copper-200">
               since {TRUST_STATS.founded}.
             </span>
           </h1>
@@ -117,7 +117,7 @@ export function AboutContent() {
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-ink leading-[1.1] tracking-[-0.015em]">
                 Built on trust.
                 <br />
-                <span className="italic font-light text-copper-700">
+                <span className="font-light text-copper-700">
                   Driven by detail.
                 </span>
               </h2>
@@ -308,7 +308,7 @@ export function AboutContent() {
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl text-ink leading-[1.1] tracking-[-0.015em] mb-5">
                   What happens{' '}
-                  <span className="italic font-light text-copper-700">
+                  <span className="font-light text-copper-700">
                     between hires.
                   </span>
                 </h2>
@@ -438,7 +438,7 @@ export function AboutContent() {
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-ink leading-[1.1] tracking-[-0.015em] mb-5">
                   Come see the{' '}
-                  <span className="italic font-light text-copper-700">
+                  <span className="font-light text-copper-700">
                     fleet.
                   </span>
                 </h2>

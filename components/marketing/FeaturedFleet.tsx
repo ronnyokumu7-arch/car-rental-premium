@@ -85,7 +85,7 @@ export function FeaturedFleet() {
             </p>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-ink leading-[1.1] tracking-[-0.015em]">
               Most popular{' '}
-              <span className="italic font-light text-copper-700">
+              <span className="font-light text-copper-700">
                 right now.
               </span>
             </h2>
