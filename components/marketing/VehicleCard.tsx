@@ -30,6 +30,8 @@ interface VehicleCardProps {
   index?: number;
   onViewDetails?: () => void;
   priority?: boolean;
+  /** In a full-width phone grid: the card reaches 8px from the screen edge, so its text pads back to the page's 24px line. */
+  phoneEdge?: boolean;
 }
 
 export function VehicleCard({
@@ -37,6 +39,7 @@ export function VehicleCard({
   index = 0,
   onViewDetails,
   priority,
+  phoneEdge = false,
 }: VehicleCardProps) {
   const hasImage = Boolean(vehicle.image);
 
@@ -175,7 +178,7 @@ export function VehicleCard({
       {/* ═══════════════════════════════════════════
           CONTENT
           ═══════════════════════════════════════════ */}
-      <div className="flex flex-col flex-1 p-5 lg:p-6">
+      <div className={`flex flex-col flex-1 p-5 lg:p-6 ${phoneEdge ? 'max-sm:px-[15px]' : ''}`}>
 
         {/* Name */}
         <h3 className="font-display text-xl lg:text-2xl text-ink leading-tight tracking-[-0.01em] mb-2 group-hover:text-copper-700 transition-colors duration-300">

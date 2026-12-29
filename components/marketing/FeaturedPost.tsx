@@ -30,7 +30,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
     >
       <Link
         href={`/updates/${post.slug}`}
-        className="group block overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-500 ease-lux hover:border-copper-500/40 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.08),0_32px_64px_rgba(14,14,16,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2"
+        className="group block overflow-hidden max-sm:-mx-4 rounded-2xl border border-border bg-surface transition-all duration-500 ease-lux hover:border-copper-500/40 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.08),0_32px_64px_rgba(14,14,16,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2">
 
@@ -98,7 +98,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
             {/* ═══════════════════════════════════════════
                 MOBILE-ONLY: title over the image
                 ═══════════════════════════════════════════ */}
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:hidden">
+            <div className="absolute inset-x-0 bottom-0 p-5 max-sm:px-[15px] sm:hidden">
               {/* Category + reading time */}
               <div className="flex items-center gap-2.5 mb-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-copper-300">
                 <span>{post.category}</span>
@@ -121,7 +121,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
               Mobile:  date · excerpt · author · CTA
               Desktop: date · category · title · excerpt · author · CTA
               ═══════════════════════════════════════════ */}
-          <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-12">
+          <div className="flex flex-col justify-center p-6 max-sm:px-[15px] sm:p-8 lg:p-12">
 
             {/* Desktop-only: date + category eyebrow */}
             <div className="hidden sm:flex items-center gap-3 mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-subtle">

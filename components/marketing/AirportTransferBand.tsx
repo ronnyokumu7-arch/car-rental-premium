@@ -135,7 +135,7 @@ export function AirportTransferBand() {
               }}
             />
 
-            <div className="relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.10] rounded-2xl p-8 lg:p-10 overflow-hidden">
+            <div className="relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.10] rounded-2xl p-8 lg:p-10 overflow-hidden max-sm:-mx-4 max-sm:px-[15px]">
               {/* Copper top hairline inside card */}
               <div
                 aria-hidden="true"

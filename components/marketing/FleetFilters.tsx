@@ -190,7 +190,7 @@ export function FleetFilters({
           ═══════════════════════════════════════════ */}
       <div
         ref={cardRef}
-        className="bg-surface border border-border rounded-lg p-6 lg:p-8"
+        className="bg-surface border border-border rounded-lg p-6 lg:p-8 max-sm:-mx-4 max-sm:px-[15px]"
       >
         {/* ── Header ── */}
         <div className="flex items-center justify-between mb-6 pb-5 border-b border-border">
@@ -285,7 +285,7 @@ export function FleetFilters({
             Sub-panel: Sort + Price
             Sunken surface creates a "control room" feel.
             ═══════════════════════════════════════════ */}
-        <div className="relative -mx-6 lg:-mx-8 px-6 lg:px-8 py-5 bg-surface-sunken border-y border-border">
+        <div className="relative -mx-6 lg:-mx-8 px-6 lg:px-8 max-sm:-mx-[15px] max-sm:px-[15px] py-5 bg-surface-sunken border-y border-border">
           {/* Sort */}
           <div className="mb-6">
             <label className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-ink-subtle mb-3">

@@ -82,10 +82,10 @@ export function ContactForm() {
   /* ── Success state ── */
   if (state.success) {
     return (
-      <div className="bg-surface border border-border rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(14,14,16,0.08)]">
+      <div className="bg-surface border border-border rounded-2xl overflow-hidden max-sm:-mx-4 shadow-[0_12px_32px_rgba(14,14,16,0.08)]">
         <div className="h-1 bg-gradient-to-r from-copper-500 via-copper-400 to-copper-500" />
 
-        <div className="p-8 lg:p-14">
+        <div className="p-8 max-sm:px-[15px] lg:p-14">
           <div className="w-16 h-16 rounded-full bg-copper-500/[0.10] border border-copper-500/30 flex items-center justify-center mb-8">
             <Check size={28} strokeWidth={2.5} className="text-copper-600" />
           </div>
@@ -125,13 +125,13 @@ export function ContactForm() {
 
   /* ── Form state ── */
   return (
-    <div className="bg-surface border border-border rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(14,14,16,0.08)]">
+    <div className="bg-surface border border-border rounded-2xl overflow-hidden max-sm:-mx-4 shadow-[0_12px_32px_rgba(14,14,16,0.08)]">
 
       {/* Copper accent bar */}
       <div className="h-1 bg-gradient-to-r from-copper-500 via-copper-400 to-copper-500" />
 
       {/* Header */}
-      <div className="px-6 lg:px-12 pt-10 lg:pt-12 pb-8 border-b border-border">
+      <div className="px-6 max-sm:px-[15px] lg:px-12 pt-10 lg:pt-12 pb-8 border-b border-border">
         <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-copper-600 mb-4">
           Send Us a Message
         </p>
@@ -146,7 +146,7 @@ export function ContactForm() {
 
       {/* ── Preselected context banner ── */}
       {(preselectedVehicleName || normalizedService) && (
-        <div className="px-6 lg:px-12 pt-8">
+        <div className="px-6 max-sm:px-[15px] lg:px-12 pt-8">
           <div className="flex items-start gap-3 px-4 py-4 bg-copper-500/[0.06] border border-copper-500/25 rounded-lg">
             <Sparkles
               size={16}
@@ -177,7 +177,7 @@ export function ContactForm() {
       )}
 
       {/* ── Form body ── */}
-      <form action={formAction} className="p-6 lg:p-12">
+      <form action={formAction} className="p-6 max-sm:px-[15px] lg:p-12">
         {/* Error banner */}
         {state.message && !state.success && (
           <div
@@ -280,7 +280,7 @@ export function ContactForm() {
       </form>
 
       {/* ── Trust strip ── */}
-      <div className="border-t border-border px-6 lg:px-12 py-5 bg-surface-sunken">
+      <div className="border-t border-border px-6 max-sm:px-[15px] lg:px-12 py-5 bg-surface-sunken">
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-subtle">
           <span className="flex items-center gap-1.5">
             <Check size={11} strokeWidth={3} className="text-copper-500" />

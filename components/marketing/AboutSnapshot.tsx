@@ -36,7 +36,7 @@ export function AboutSnapshot() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]"
+          className="lg:col-span-6 relative aspect-[4/3] max-sm:-mx-4 rounded-2xl overflow-hidden shadow-[0_24px_64px_rgba(14,14,16,0.18)]"
         >
           <Image
             src={pradoPhoto}

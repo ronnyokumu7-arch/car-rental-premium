@@ -368,7 +368,7 @@ function ReviewCard({ children }: { children: React.ReactNode }) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-surface border border-border rounded-2xl p-6 lg:p-7"
+      className="bg-surface border border-border rounded-2xl p-6 lg:p-7 max-sm:-mx-4 max-sm:px-[15px]"
     >
       {children}
     </motion.div>

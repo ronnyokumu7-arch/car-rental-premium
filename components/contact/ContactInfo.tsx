@@ -42,7 +42,7 @@ export function ContactInfo() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex items-center gap-4 p-5 sm:p-6 bg-obsidian-950 rounded-2xl overflow-hidden transition-all duration-400 ease-lux hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.20)] focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2"
+        className="group relative flex items-center gap-4 p-5 sm:p-6 max-sm:-mx-4 max-sm:px-4 bg-obsidian-950 rounded-2xl overflow-hidden transition-all duration-400 ease-lux hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.20)] focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2"
       >
         {/* Copper ambient glow */}
         <div
@@ -195,7 +195,7 @@ function InfoCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-surface border border-border rounded-2xl p-5 sm:p-6 transition-colors duration-300 hover:border-border-strong">
+    <div className="bg-surface border border-border rounded-2xl p-5 sm:p-6 max-sm:-mx-4 max-sm:px-[15px] transition-colors duration-300 hover:border-border-strong">
       {/* Header: icon + label */}
       <div className="flex items-center gap-2.5 mb-4">
         <span className="text-copper-500">{icon}</span>

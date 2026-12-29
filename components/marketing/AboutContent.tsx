@@ -285,7 +285,7 @@ export function AboutContent() {
         <div className="max-w-site mx-auto">
 
           {/* Sunken panel — visually distinct from section 4 */}
-          <div className="relative bg-surface-sunken border border-border rounded-2xl p-8 lg:p-14 overflow-hidden">
+          <div className="relative bg-surface-sunken border border-border rounded-2xl p-8 lg:p-14 overflow-hidden max-sm:-mx-4 max-sm:px-[15px]">
 
             {/* Copper hairline inside top */}
             <div
@@ -411,7 +411,7 @@ export function AboutContent() {
           ══════════════════════════════════════════════════════ */}
       <section className="bg-background pb-24 lg:pb-32 px-6 lg:px-8 xl:px-12">
         <div className="max-w-site mx-auto">
-          <div className="relative bg-surface border border-border rounded-2xl p-8 lg:p-14 overflow-hidden">
+          <div className="relative bg-surface border border-border rounded-2xl p-8 lg:p-14 overflow-hidden max-sm:-mx-4 max-sm:px-[15px]">
 
             {/* Ambient glow */}
             <div
@@ -536,7 +536,7 @@ function Differentiator({
         delay: index * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group bg-surface border border-border rounded-2xl p-6 transition-all duration-500 ease-lux hover:border-copper-500/40 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.08)]"
+      className="group bg-surface border border-border rounded-2xl p-6 max-sm:-mx-4 max-sm:px-[15px] transition-all duration-500 ease-lux hover:border-copper-500/40 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(14,14,16,0.08)]"
     >
       <div className="w-11 h-11 rounded-xl bg-copper-500/[0.10] border border-copper-500/25 flex items-center justify-center mb-5 text-copper-600 transition-transform duration-500 ease-lux group-hover:scale-105">
         {icon}

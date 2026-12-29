@@ -112,7 +112,7 @@ export function FeaturedFleet() {
           className="
             flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-0 md:gap-5 lg:gap-6
             overflow-x-auto md:overflow-visible
-            snap-x snap-mandatory md:snap-none
+            snap-x snap-mandatory md:snap-none scroll-px-6 md:scroll-px-0
             pb-4 md:pb-0
             scrollbar-hide
             -mx-6 px-6 md:mx-0 md:px-0

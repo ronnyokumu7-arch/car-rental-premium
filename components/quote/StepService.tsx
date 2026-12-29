@@ -86,7 +86,7 @@ export function StepService({
               aria-pressed={isActive}
               className={`
                 group relative flex flex-col items-start text-left
-                p-6 lg:p-7 rounded-2xl border
+                p-6 lg:p-7 rounded-2xl border max-sm:-mx-4 max-sm:px-[15px]
                 transition-all duration-300 ease-lux
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
                 ${

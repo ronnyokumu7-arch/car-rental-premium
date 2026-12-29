@@ -145,12 +145,12 @@ export default async function AvailabilityPage({
         <div className="max-w-site mx-auto grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
           {/* The search, ready to change */}
           <aside className="lg:sticky lg:top-28">
-            <details className="group lg:hidden bg-surface border border-border rounded-2xl" open={Boolean(problem)}>
-              <summary className="flex items-center justify-between px-5 h-14 cursor-pointer list-none text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
+            <details className="group lg:hidden bg-surface border border-border rounded-2xl max-sm:-mx-4" open={Boolean(problem)}>
+              <summary className="flex items-center justify-between px-5 max-sm:px-[15px] h-14 cursor-pointer list-none text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
                 Change search
                 <span className="text-copper-600 transition-transform group-open:rotate-45 text-lg leading-none">+</span>
               </summary>
-              <div className="px-5 pb-6">
+              <div className="px-5 max-sm:px-[15px] pb-6">
                 <AvailabilitySearchForm key={JSON.stringify(search)} initial={search} submitLabel="Search again" footnote={null} />
               </div>
             </details>
@@ -232,7 +232,7 @@ function Headline({
 
 function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-6 rounded-2xl border border-copper-200 bg-copper-50 px-5 py-4">
+    <div className="mb-6 rounded-2xl border border-copper-200 bg-copper-50 px-5 py-4 max-sm:-mx-4 max-sm:px-[15px]">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <p className="mt-1 text-sm text-ink-muted">{children}</p>
     </div>
@@ -241,13 +241,13 @@ function Notice({ title, children }: { title: string; children: React.ReactNode 
 
 function DetailsCard({ title, text, search }: { title: string; text: string; search: Search }) {
   return (
-    <div className="relative max-w-2xl bg-surface border border-border rounded-2xl overflow-hidden shadow-[0_12px_40px_rgba(14,14,16,0.06)]">
+    <div className="relative max-w-2xl bg-surface border border-border rounded-2xl overflow-hidden max-sm:-mx-4 shadow-[0_12px_40px_rgba(14,14,16,0.06)]">
       <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-copper-300 via-copper-500 to-copper-700" aria-hidden="true" />
-      <div className="px-6 sm:px-8 pt-8 pb-2">
+      <div className="px-6 max-sm:px-[15px] sm:px-8 pt-8 pb-2">
         <p className="font-display text-2xl lg:text-3xl text-ink tracking-[-0.015em]">{title}</p>
         <p className="mt-2 text-sm text-ink-muted leading-relaxed">{text}</p>
       </div>
-      <div className="px-6 sm:px-8 py-6">
+      <div className="px-6 max-sm:px-[15px] sm:px-8 py-6">
         <RequestDetailsForm search={search} send={submitCarRequest} />
       </div>
     </div>
@@ -277,7 +277,7 @@ function Legend() {
 function TalkToUs() {
   const whatsapp = `https://wa.me/${CONTACT.whatsapp}`;
   return (
-    <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-border bg-surface-sunken/60 px-6 py-5">
+    <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-border bg-surface-sunken/60 px-6 py-5 max-sm:-mx-4 max-sm:px-[15px]">
       <p className="text-sm text-ink-muted">Prefer to talk to someone?</p>
       <div className="flex items-center gap-5 text-sm">
         <a

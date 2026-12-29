@@ -407,7 +407,7 @@ export function StepVehicle({
           ))}
         </div>
       ) : (
-        <div className="py-16 px-6 text-center bg-surface-sunken border border-border rounded-2xl">
+        <div className="py-16 px-6 text-center bg-surface-sunken border border-border rounded-2xl max-sm:-mx-4 max-sm:px-[15px]">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface border border-border mb-4">
             <Search
               size={18}
@@ -653,7 +653,7 @@ function VehicleOption({
       className={`
         group relative w-full text-left
         flex items-start gap-4
-        p-4 sm:p-5 rounded-xl border
+        p-4 sm:p-5 rounded-xl border max-sm:-mx-4 max-sm:px-[15px]
         transition-all duration-300 ease-lux
         focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
         ${

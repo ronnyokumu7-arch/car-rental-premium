@@ -91,7 +91,7 @@ export default function RentalCalendarPage() {
           ══════════════════════════════════════════════════════ */}
       <section className="bg-background py-16 lg:py-24 px-6 lg:px-8 xl:px-12">
         <div className="max-w-3xl mx-auto">
-          <div className="relative bg-surface border border-border rounded-2xl p-8 lg:p-12 overflow-hidden">
+          <div className="relative bg-surface border border-border rounded-2xl p-8 lg:p-12 overflow-hidden max-sm:-mx-4 max-sm:px-[15px]">
 
             {/* Copper top hairline inside card */}
             <div

@@ -207,7 +207,7 @@ function PathCard({
         group relative flex flex-col
         bg-white/[0.02] backdrop-blur-sm
         border border-white/[0.08] rounded-2xl
-        p-8 lg:p-10
+        p-8 lg:p-10 max-sm:-mx-4 max-sm:px-[15px]
         transition-all duration-500 ease-lux
         hover:border-copper-500/30 hover:-translate-y-1
         hover:bg-white/[0.03]

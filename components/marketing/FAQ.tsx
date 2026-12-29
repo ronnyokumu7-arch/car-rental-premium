@@ -85,19 +85,19 @@ export function FAQ() {
           <p className="text-base lg:text-lg text-ink-muted leading-relaxed font-light max-w-md mb-8">
             The things people ask us most. Anything else, we&apos;re a message away.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 h-12 px-6 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent"
+              className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent max-sm:w-full"
               style={{ backgroundImage: 'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)' }}
             >
               Ask on WhatsApp
             </a>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 h-12 px-6 rounded-lg border border-border-strong text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:border-copper-500 transition-colors duration-300"
+              className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg max-sm:w-full border border-border-strong text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:border-copper-500 transition-colors duration-300"
             >
               Contact us
               <ArrowRight

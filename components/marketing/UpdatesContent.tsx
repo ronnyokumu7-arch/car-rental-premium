@@ -136,7 +136,7 @@ export function UpdatesContent() {
 
           {/* ── Posts grid ── */}
           {filtered.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-sm:-mx-4">
               {filtered.map((post, i) => (
                 <CompactPostCard key={post.id} post={post} index={i} />
               ))}

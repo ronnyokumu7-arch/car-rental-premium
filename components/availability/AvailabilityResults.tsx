@@ -144,7 +144,7 @@ function ResultCard({
         </span>
       </div>
 
-      <div className="flex flex-col flex-1 p-5 lg:p-6">
+      <div className="flex flex-col flex-1 p-5 max-sm:px-[15px] lg:p-6">
         <h3 className={`font-display text-xl lg:text-2xl leading-tight tracking-[-0.01em] ${booked ? 'text-ink-muted' : 'text-ink'}`}>
           {item.make} {item.model}
         </h3>
@@ -309,7 +309,7 @@ export function AvailabilityResults({
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5 lg:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5 lg:gap-6 max-sm:-mx-4">
         {items.map((item, i) => (
           <ResultCard
             key={item.key}

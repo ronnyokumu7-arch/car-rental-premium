@@ -10,7 +10,7 @@ import { CONTACT } from '../../lib/contact';
 
 export function ContactMap() {
   return (
-    <div className="relative w-full aspect-[4/3] sm:aspect-[21/9] lg:aspect-[16/9] rounded-2xl overflow-hidden border border-border bg-surface-sunken">
+    <div className="relative max-sm:-mx-4 aspect-[4/3] sm:aspect-[21/9] lg:aspect-[16/9] rounded-2xl overflow-hidden border border-border bg-surface-sunken">
 
       {/* Map embed */}
       <iframe
