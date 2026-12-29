@@ -6,7 +6,9 @@ import { LOCATIONS } from '../../lib/locations';
 /* ─────────────────────────────────────────────────────────────
    FAQ — the questions renters ask before they book.
    Answers use only what the business has already published
-   (payments, insurance, cancellation, delivery fees, hours).
+   (payments, insurance, cancellation, delivery fees, hours) and
+   the hire terms the owner confirmed: documents, age 23+, 2 years'
+   licence, one emergency contact. Deposit not set yet — ask first.
    Native <details> so it works without JavaScript, plus FAQPage
    structured data for Google.
    ───────────────────────────────────────────────────────────── */
@@ -26,6 +28,14 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: 'Do you offer self-drive and chauffeur-driven hire?',
     a: 'Both. Hire a car and drive yourself, or have one of our drivers take you around for business, events or trips out of Nairobi. We also do airport pickups from JKIA and Wilson.',
+  },
+  {
+    q: 'What documents do I need for self-drive?',
+    a: "Kenyan residents: your national ID and driving licence. Visitors: your passport and a valid driving licence. We also need the name and phone number of at least one emergency contact person.",
+  },
+  {
+    q: 'Is there a minimum age or driving experience?',
+    a: "Yes. To drive one of our cars yourself you need to be at least 23 years old and have held your driving licence for at least 2 years. Don't meet these? Hire one of our cars with a driver instead.",
   },
   {
     q: 'Are the cars insured?',
