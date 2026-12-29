@@ -193,12 +193,12 @@ export function Navbar() {
 
               <Link
                 href="/quote"
-                className="group relative inline-flex items-center gap-2 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-sm overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+                className="group relative inline-flex items-center gap-2 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent rounded-sm overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
                 style={{
                   backgroundImage:
-                    'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                    'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                   boxShadow:
-                    '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                    '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                 }}
               >
                 <span className="relative z-10">Rent a Car</span>
@@ -314,11 +314,11 @@ export function Navbar() {
 
             <Link
               href="/quote"
-              className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-obsidian-950 rounded-sm overflow-hidden"
+              className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-on-accent rounded-sm overflow-hidden"
               style={{
                 backgroundImage:
-                  'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
-                boxShadow: '0 8px 24px rgba(194,112,46,0.28)',
+                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
+                boxShadow: '0 8px 24px rgb(var(--accent-500) / 0.28)',
               }}
             >
               <span className="relative z-10">Get Your Quote</span>

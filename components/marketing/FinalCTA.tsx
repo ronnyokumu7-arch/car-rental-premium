@@ -55,7 +55,7 @@ export function FinalCTA() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 1000px 700px at 50% 0%, rgba(194,112,46,0.16) 0%, transparent 55%)',
+            'radial-gradient(ellipse 1000px 700px at 50% 0%, rgb(var(--accent-500) / 0.16) 0%, transparent 55%)',
         }}
       />
       <div
@@ -240,16 +240,16 @@ function PathCard({
         href={path.href}
         className={
           isPrimary
-            ? 'group/cta relative inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5'
+            ? 'group/cta relative inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5'
             : 'group/cta inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white border border-white/15 rounded-lg hover:border-copper-400/60 hover:bg-copper-500/[0.05] transition-all duration-300 ease-lux hover:-translate-y-0.5'
         }
         style={
           isPrimary
             ? {
                 backgroundImage:
-                  'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                 boxShadow:
-                  '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                  '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
               }
             : undefined
         }

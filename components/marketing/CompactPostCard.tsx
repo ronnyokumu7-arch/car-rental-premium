@@ -67,7 +67,7 @@ export function CompactPostCard({ post, index = 0 }: CompactPostCardProps) {
               className="absolute inset-0 opacity-60 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse at 50% 50%, rgba(194,112,46,0.30) 0%, transparent 65%)',
+                  'radial-gradient(ellipse at 50% 50%, rgb(var(--accent-500) / 0.30) 0%, transparent 65%)',
               }}
             />
 

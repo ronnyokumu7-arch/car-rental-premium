@@ -33,7 +33,7 @@ export function AirportTransferBand() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 900px 600px at 75% 30%, rgba(194,112,46,0.16) 0%, transparent 55%)',
+            'radial-gradient(ellipse 900px 600px at 75% 30%, rgb(var(--accent-500) / 0.16) 0%, transparent 55%)',
         }}
       />
       <div
@@ -131,7 +131,7 @@ export function AirportTransferBand() {
               className="absolute -inset-6 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(194,112,46,0.16) 0%, transparent 70%)',
+                  'radial-gradient(ellipse at center, rgb(var(--accent-500) / 0.16) 0%, transparent 70%)',
               }}
             />
 
@@ -161,12 +161,12 @@ export function AirportTransferBand() {
               {/* CTA */}
               <Link
                 href="/quote?service=airport-transfer"
-                className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+                className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
                 style={{
                   backgroundImage:
-                    'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                    'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                   boxShadow:
-                    '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                    '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                 }}
               >
                 <span className="relative z-10">Schedule a Transfer</span>

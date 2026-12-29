@@ -235,7 +235,7 @@ export function StepVehicle({
                 >
                   <SlidersHorizontal size={16} strokeWidth={2.5} />
                   {activeFilterCount > 0 && (
-                    <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 rounded-full bg-copper-500 text-obsidian-950 text-[10px] font-bold">
+                    <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 rounded-full bg-copper-500 text-on-accent text-[10px] font-bold">
                       {activeFilterCount}
                     </span>
                   )}
@@ -601,12 +601,12 @@ function MobileFilterSheet({
           <button
             type="button"
             onClick={onClose}
-            className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+            className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
               boxShadow:
-                '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
             }}
           >
             <span className="relative z-10">Show results</span>
@@ -683,7 +683,7 @@ function VehicleOption({
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Check size={11} strokeWidth={3.5} className="text-obsidian-950" />
+            <Check size={11} strokeWidth={3.5} className="text-on-accent" />
           </motion.span>
         )}
       </span>

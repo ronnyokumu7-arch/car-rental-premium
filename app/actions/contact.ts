@@ -5,6 +5,7 @@ import { Resend } from 'resend';
 import { SERVICE_OPTIONS } from '../../lib/contact';
 import { BRAND } from '../../lib/constants';
 import { VEHICLES } from '../../lib/vehicles';
+import { ACCENT } from '@/lib/brand/palettes';
 
 /* ─────────────────────────────────────────────────────────────
    CONTACT — server action
@@ -134,7 +135,7 @@ export async function submitContact(
     ? `
       <tr>
         <td style="padding: 10px 0; font-weight: 600; color: #3F3F46; font-size: 14px;">Vehicle</td>
-        <td style="padding: 10px 0; font-size: 14px; color: #C2702E; font-weight: 500;">${esc(
+        <td style="padding: 10px 0; font-size: 14px; color: ${ACCENT[500]}; font-weight: 500;">${esc(
           matchedVehicle.name
         )}</td>
       </tr>`
@@ -151,10 +152,10 @@ export async function submitContact(
         <div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #0E0E10; background: #FCFBF8;">
 
           <!-- Copper top bar -->
-          <div style="height: 4px; background: linear-gradient(90deg, #D98A44, #C2702E, #A85A22); border-radius: 2px; margin-bottom: 32px;"></div>
+          <div style="height: 4px; background: linear-gradient(90deg, ${ACCENT[400]}, ${ACCENT[500]}, ${ACCENT[600]}); border-radius: 2px; margin-bottom: 32px;"></div>
 
           <!-- Header -->
-          <div style="border-left: 3px solid #C2702E; padding-left: 16px; margin-bottom: 32px;">
+          <div style="border-left: 3px solid ${ACCENT[500]}; padding-left: 16px; margin-bottom: 32px;">
             <h1 style="font-size: 22px; margin: 0 0 6px; color: #070708; letter-spacing: -0.3px; font-weight: 600;">
               New Website Enquiry
             </h1>
@@ -176,7 +177,7 @@ export async function submitContact(
               <td style="padding: 12px 0; font-size: 14px; border-bottom: 1px solid #EFEAE0;">
                 <a href="tel:${esc(
                   data.phone.replace(/\s/g, '')
-                )}" style="color: #C2702E; text-decoration: none; font-weight: 500;">${esc(
+                )}" style="color: ${ACCENT[500]}; text-decoration: none; font-weight: 500;">${esc(
                   data.phone
                 )}</a>
               </td>
@@ -188,7 +189,7 @@ export async function submitContact(
                   data.email
                     ? `<a href="mailto:${esc(
                         data.email
-                      )}" style="color: #C2702E; text-decoration: none;">${esc(
+                      )}" style="color: ${ACCENT[500]}; text-decoration: none;">${esc(
                         data.email
                       )}</a>`
                     : '<span style="color: #A1A1AA;">—</span>'

@@ -167,8 +167,8 @@ Ready to book? [Get in touch](/contact) with your dates and pickup location.
     publishedAt: '2026-08-15',
     readTime: '3 min read',
     author: { name: 'Royride Team' },
-    accentFrom: '#472410',
-    accentTo: '#87461B',
+    accentFrom: 'rgb(var(--accent-900))',
+    accentTo: 'rgb(var(--accent-700))',
   },
   {
     id: 'royride-since-2019',

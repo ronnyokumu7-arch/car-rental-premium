@@ -317,7 +317,7 @@ export function QuoteWizard() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 900px 600px at 75% 25%, rgba(194,112,46,0.18) 0%, transparent 55%)',
+              'radial-gradient(ellipse 900px 600px at 75% 25%, rgb(var(--accent-500) / 0.18) 0%, transparent 55%)',
           }}
         />
         <div
@@ -521,7 +521,7 @@ export function QuoteWizard() {
                 shrink-0 group relative inline-flex items-center gap-2 px-5 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] rounded-md overflow-hidden transition-all duration-300 ease-lux
                 ${
                   canAdvance
-                    ? 'text-obsidian-950 hover:-translate-y-0.5'
+                    ? 'text-on-accent hover:-translate-y-0.5'
                     : 'text-ink-subtle bg-surface-sunken border border-border cursor-not-allowed'
                 }
               `}
@@ -529,9 +529,9 @@ export function QuoteWizard() {
                 canAdvance
                   ? {
                       backgroundImage:
-                        'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                        'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                       boxShadow:
-                        '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                        '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                     }
                   : undefined
               }
@@ -550,7 +550,7 @@ export function QuoteWizard() {
               disabled={submitting}
               onClick={() => setSubmitting(true)}
               className={`
-                shrink-0 group relative inline-flex items-center gap-2 px-5 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-md overflow-hidden transition-all duration-300 ease-lux
+                shrink-0 group relative inline-flex items-center gap-2 px-5 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-md overflow-hidden transition-all duration-300 ease-lux
                 ${
                   submitting
                     ? 'opacity-70 cursor-wait'
@@ -559,9 +559,9 @@ export function QuoteWizard() {
               `}
               style={{
                 backgroundImage:
-                  'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                  'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                 boxShadow:
-                  '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                  '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
               }}
             >
               {submitting ? (
@@ -687,7 +687,7 @@ function ProgressBar({
                     transition-all duration-300 ease-lux
                     ${
                       isActive
-                        ? 'bg-copper-500 text-obsidian-950'
+                        ? 'bg-copper-500 text-on-accent'
                         : isComplete
                           ? 'bg-transparent border-2 border-copper-500 text-copper-600'
                           : 'bg-surface-sunken text-ink-subtle'
@@ -739,7 +739,7 @@ function QuoteSuccess({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 900px 600px at 50% 40%, rgba(194,112,46,0.18) 0%, transparent 60%)',
+            'radial-gradient(ellipse 900px 600px at 50% 40%, rgb(var(--accent-500) / 0.18) 0%, transparent 60%)',
         }}
       />
       <div className="grain-overlay absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none" />
@@ -765,12 +765,12 @@ function QuoteSuccess({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-md overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+            className="group relative inline-flex items-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-md overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
               boxShadow:
-                '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
             }}
           >
             <span className="relative z-10">

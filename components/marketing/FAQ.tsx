@@ -90,8 +90,8 @@ export function FAQ() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 h-12 px-6 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian-950"
-              style={{ backgroundImage: 'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)' }}
+              className="inline-flex items-center gap-2 h-12 px-6 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent"
+              style={{ backgroundImage: 'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)' }}
             >
               Ask on WhatsApp
             </a>

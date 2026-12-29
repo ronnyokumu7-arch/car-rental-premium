@@ -56,7 +56,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
               className="absolute inset-0 opacity-60 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse at 50% 45%, rgba(194,112,46,0.35) 0%, transparent 65%)',
+                  'radial-gradient(ellipse at 50% 45%, rgb(var(--accent-500) / 0.35) 0%, transparent 65%)',
               }}
             />
 
@@ -83,7 +83,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
 
             {/* Category badge — top-left */}
             <div className="absolute top-4 left-4 sm:top-5 sm:left-5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-copper-500 text-obsidian-950 rounded-md text-[10px] font-bold uppercase tracking-[0.16em] shadow-[0_4px_12px_rgba(194,112,46,0.35)]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-copper-500 text-on-accent rounded-md text-[10px] font-bold uppercase tracking-[0.16em] shadow-[0_4px_12px_rgb(var(--accent-500)_/_0.35)]">
                 Lead Story
               </span>
             </div>

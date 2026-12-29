@@ -102,7 +102,7 @@ export function StepService({
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute top-5 right-5 flex items-center justify-center w-7 h-7 rounded-full bg-copper-500 text-obsidian-950 shadow-[0_4px_12px_rgba(194,112,46,0.40)]"
+                  className="absolute top-5 right-5 flex items-center justify-center w-7 h-7 rounded-full bg-copper-500 text-on-accent shadow-[0_4px_12px_rgb(var(--accent-500)_/_0.40)]"
                   aria-hidden="true"
                 >
                   <Check size={14} strokeWidth={3} />
@@ -116,7 +116,7 @@ export function StepService({
                   transition-all duration-300 ease-lux
                   ${
                     isActive
-                      ? 'bg-copper-500 text-obsidian-950'
+                      ? 'bg-copper-500 text-on-accent'
                       : 'bg-copper-500/[0.10] border border-copper-500/25 text-copper-600 group-hover:scale-105'
                   }
                 `}

@@ -29,7 +29,7 @@ export function Footer() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 900px 500px at 15% -10%, rgba(194,112,46,0.18) 0%, transparent 60%)',
+            'radial-gradient(ellipse 900px 500px at 15% -10%, rgb(var(--accent-500) / 0.18) 0%, transparent 60%)',
         }}
       />
 
@@ -84,12 +84,12 @@ export function Footer() {
                 {/* Primary — Get a Quote */}
                 <Link
                   href="/quote"
-                  className="group relative inline-flex items-center justify-center gap-3 pl-6 pr-2 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-obsidian-950 rounded-full overflow-hidden transition-all duration-400 ease-lux hover:-translate-y-0.5"
+                  className="group relative inline-flex items-center justify-center gap-3 pl-6 pr-2 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-on-accent rounded-full overflow-hidden transition-all duration-400 ease-lux hover:-translate-y-0.5"
                   style={{
                     backgroundImage:
-                      'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                      'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                     boxShadow:
-                      '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                      '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                   }}
                 >
                   <span className="relative z-10">Get a Quote</span>
@@ -114,7 +114,7 @@ export function Footer() {
                   className="group relative inline-flex items-center justify-center gap-3 pl-6 pr-2 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-white border border-white/15 rounded-full transition-all duration-400 ease-lux hover:border-copper-400/70 hover:bg-copper-500/[0.08] hover:-translate-y-0.5"
                 >
                   <span>Chat on WhatsApp</span>
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-copper-500 text-obsidian-950 transition-all duration-400 ease-lux group-hover:bg-copper-400 group-hover:rotate-45">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-copper-500 text-on-accent transition-all duration-400 ease-lux group-hover:bg-copper-400 group-hover:rotate-45">
                     <ArrowUpRight size={14} strokeWidth={2.5} />
                   </span>
                 </a>
@@ -265,7 +265,7 @@ export function Footer() {
               className="absolute inset-0 blur-3xl opacity-0 group-hover:opacity-40 transition-opacity duration-700 ease-lux pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(194,112,46,0.7) 0%, transparent 60%)',
+                  'radial-gradient(ellipse at center, rgb(var(--accent-500) / 0.7) 0%, transparent 60%)',
               }}
             />
             <span className="relative font-display text-4xl lg:text-7xl tracking-[0.12em] text-white/[0.10] group-hover:text-copper-300/50 transition-colors duration-700 ease-lux">

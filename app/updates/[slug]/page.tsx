@@ -93,7 +93,7 @@ export default function PostPage({ params }: PageProps) {
           className="absolute inset-0 opacity-40 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 900px 600px at 75% 25%, rgba(194,112,46,0.22) 0%, transparent 60%)',
+              'radial-gradient(ellipse 900px 600px at 75% 25%, rgb(var(--accent-500) / 0.22) 0%, transparent 60%)',
           }}
         />
 
@@ -128,7 +128,7 @@ export default function PostPage({ params }: PageProps) {
           </Link>
 
           <div className="flex items-center gap-2 mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-copper-500 text-obsidian-950 rounded-md text-[10px] font-bold uppercase tracking-[0.16em] shadow-[0_4px_12px_rgba(194,112,46,0.35)]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-copper-500 text-on-accent rounded-md text-[10px] font-bold uppercase tracking-[0.16em] shadow-[0_4px_12px_rgb(var(--accent-500)_/_0.35)]">
               {post.category}
             </span>
           </div>
@@ -200,12 +200,12 @@ export default function PostPage({ params }: PageProps) {
               </p>
               <Link
                 href="/contact"
-                className="group relative inline-flex items-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+                className="group relative inline-flex items-center gap-2 px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
                 style={{
                   backgroundImage:
-                    'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                    'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                   boxShadow:
-                    '0 1px 2px rgba(168,90,34,0.20), 0 8px 28px rgba(194,112,46,0.32)',
+                    '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 28px rgb(var(--accent-500) / 0.32)',
                 }}
               >
                 <span className="relative z-10">Get in touch</span>
@@ -277,7 +277,7 @@ export default function PostPage({ params }: PageProps) {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 900px 500px at 50% 50%, rgba(194,112,46,0.14) 0%, transparent 60%)',
+                'radial-gradient(ellipse 900px 500px at 50% 50%, rgb(var(--accent-500) / 0.14) 0%, transparent 60%)',
             }}
           />
           <div className="grain-overlay absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none" />

@@ -69,7 +69,7 @@ export function ScrollToTop() {
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           onClick={handleClick}
           aria-label="Scroll back to top"
-          className="group fixed z-[80] w-12 h-12 rounded-full bg-obsidian-900 text-white shadow-[0_8px_24px_rgba(14,14,16,0.28)] border border-white/[0.06] hover:bg-copper-500 hover:text-obsidian-950 hover:border-copper-500 transition-all duration-300 ease-lux hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(194,112,46,0.32)]"
+          className="group fixed z-[80] w-12 h-12 rounded-full bg-obsidian-900 text-white shadow-[0_8px_24px_rgba(14,14,16,0.28)] border border-white/[0.06] hover:bg-copper-500 hover:text-on-accent hover:border-copper-500 transition-all duration-300 ease-lux hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgb(var(--accent-500)_/_0.32)]"
           style={{
             bottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
             right: '1.5rem',

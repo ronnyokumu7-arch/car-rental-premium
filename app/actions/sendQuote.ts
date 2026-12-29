@@ -13,6 +13,7 @@ import {
 import { BRAND } from '../../lib/constants';
 import { CONTACT } from '../../lib/contact';
 import { getVehicle } from '../../lib/vehicles';
+import { ACCENT } from '@/lib/brand/palettes';
 
 /* ─────────────────────────────────────────────────────────────
    SEND QUOTE — server action
@@ -401,7 +402,7 @@ function buildQuoteEmailHtml(quote: Quote): string {
 
   /* Manual quote warning */
   const manualQuoteNote = breakdown.requiresManualQuote
-    ? `<div style="background: #FBF3EC; border: 1px solid #E3A468; border-radius: 8px; padding: 14px 16px; margin-top: 20px; font-size: 13px; color: #87461B; line-height: 1.5;">
+    ? `<div style="background: ${ACCENT[50]}; border: 1px solid ${ACCENT[300]}; border-radius: 8px; padding: 14px 16px; margin-top: 20px; font-size: 13px; color: ${ACCENT[700]}; line-height: 1.5;">
         <strong>One item needs a custom quote.</strong> We'll confirm final pricing for that item when we reply.
       </div>`
     : '';
@@ -410,11 +411,11 @@ function buildQuoteEmailHtml(quote: Quote): string {
     <div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #0E0E10; background: #FCFBF8;">
 
       <!-- Copper top bar -->
-      <div style="height: 4px; background: linear-gradient(90deg, #D98A44, #C2702E, #A85A22); border-radius: 2px; margin-bottom: 32px;"></div>
+      <div style="height: 4px; background: linear-gradient(90deg, ${ACCENT[400]}, ${ACCENT[500]}, ${ACCENT[600]}); border-radius: 2px; margin-bottom: 32px;"></div>
 
       <!-- Header -->
-      <div style="border-left: 3px solid #C2702E; padding-left: 16px; margin-bottom: 28px;">
-        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #C2702E; font-weight: 600; margin-bottom: 6px;">
+      <div style="border-left: 3px solid ${ACCENT[500]}; padding-left: 16px; margin-bottom: 28px;">
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: ${ACCENT[500]}; font-weight: 600; margin-bottom: 6px;">
           Your Quote · ${esc(quote.id)}
         </div>
         <h1 style="font-size: 26px; margin: 0; color: #070708; letter-spacing: -0.3px; font-weight: 500; font-family: Georgia, serif;">
@@ -467,7 +468,7 @@ function buildQuoteEmailHtml(quote: Quote): string {
         <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #71717A; font-weight: 600; margin-bottom: 12px;">
           Ready to book?
         </div>
-        <a href="tel:${esc(BRAND.phones[0].replace(/\s/g, ''))}" style="display: inline-block; padding: 14px 24px; background: linear-gradient(135deg, #E3A468, #C2702E); color: #070708; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 13px; letter-spacing: 0.5px;">
+        <a href="tel:${esc(BRAND.phones[0].replace(/\s/g, ''))}" style="display: inline-block; padding: 14px 24px; background: linear-gradient(135deg, ${ACCENT[300]}, ${ACCENT[500]}); color: #070708; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 13px; letter-spacing: 0.5px;">
           Call ${esc(BRAND.phones[0])}
         </a>
       </div>

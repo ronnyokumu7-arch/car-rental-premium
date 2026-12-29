@@ -109,7 +109,7 @@ export function VehicleCard({
               className="absolute inset-0 opacity-55"
               style={{
                 background:
-                  'radial-gradient(ellipse at 70% 40%, rgba(194,112,46,0.35) 0%, transparent 60%)',
+                  'radial-gradient(ellipse at 70% 40%, rgb(var(--accent-500) / 0.35) 0%, transparent 60%)',
               }}
             />
             <div className="grain-overlay absolute inset-0 opacity-[0.12] mix-blend-overlay pointer-events-none" />
@@ -136,7 +136,7 @@ export function VehicleCard({
             {vehicle.category}
           </span>
           {vehicle.popular && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-copper-500 rounded-md text-[10px] font-bold uppercase tracking-[0.16em] text-obsidian-950 shadow-[0_4px_12px_rgba(194,112,46,0.35)]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-copper-500 rounded-md text-[10px] font-bold uppercase tracking-[0.16em] text-on-accent shadow-[0_4px_12px_rgb(var(--accent-500)_/_0.35)]">
               <Sparkles size={10} strokeWidth={2.5} />
               Popular
             </span>
@@ -166,7 +166,7 @@ export function VehicleCard({
           aria-hidden="true"
           className="absolute top-3.5 right-3.5 z-10 opacity-0 translate-x-2 -translate-y-2 transition-all duration-400 ease-lux group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0"
         >
-          <span className="flex items-center justify-center w-9 h-9 rounded-full bg-copper-500 text-obsidian-950 shadow-[0_8px_24px_rgba(194,112,46,0.40)]">
+          <span className="flex items-center justify-center w-9 h-9 rounded-full bg-copper-500 text-on-accent shadow-[0_8px_24px_rgb(var(--accent-500)_/_0.40)]">
             <ArrowUpRight size={16} strokeWidth={2.5} />
           </span>
         </div>

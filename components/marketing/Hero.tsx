@@ -92,8 +92,8 @@ export function Hero() {
           <div className="mt-8 flex gap-3 lg:hidden">
             <a
               href="#request"
-              className="flex-1 inline-flex items-center justify-center h-12 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian-950"
-              style={{ backgroundImage: 'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)' }}
+              className="flex-1 inline-flex items-center justify-center h-12 rounded-lg text-[11px] font-semibold uppercase tracking-[0.16em] text-on-accent"
+              style={{ backgroundImage: 'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)' }}
             >
               Check availability
             </a>

@@ -26,17 +26,17 @@ const CARD_VARIANTS = [
   {
     gradient:
       'linear-gradient(135deg, #070708 0%, #0E0E10 55%, #18181B 100%)',
-    glow: 'rgba(194, 112, 46, 0.14)',
+    glow: 'rgb(var(--accent-500) / 0.14)',
   },
   {
     gradient:
       'linear-gradient(135deg, #0E0E10 0%, #18181B 55%, #27272A 100%)',
-    glow: 'rgba(194, 112, 46, 0.20)',
+    glow: 'rgb(var(--accent-500) / 0.20)',
   },
   {
     gradient:
-      'linear-gradient(135deg, #18181B 0%, #2A1810 55%, #472410 100%)',
-    glow: 'rgba(217, 138, 68, 0.22)',
+      'linear-gradient(135deg, #18181B 0%, rgb(var(--accent-950)) 55%, rgb(var(--accent-900)) 100%)',
+    glow: 'rgb(var(--accent-400) / 0.22)',
   },
 ];
 

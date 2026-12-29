@@ -221,7 +221,7 @@ export function FleetFilters({
             >
               {expanded ? 'Less' : 'More'}
               {hiddenActiveCount > 0 && !expanded && (
-                <span className="w-4 h-4 flex items-center justify-center bg-copper-500 text-obsidian-950 text-[9px] font-bold rounded-full">
+                <span className="w-4 h-4 flex items-center justify-center bg-copper-500 text-on-accent text-[9px] font-bold rounded-full">
                   {hiddenActiveCount}
                 </span>
               )}

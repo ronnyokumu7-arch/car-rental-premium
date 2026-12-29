@@ -179,7 +179,7 @@ export function VehicleModal({ vehicle, onClose }: VehicleModalProps) {
                   bg-obsidian-950/70 backdrop-blur-md
                   border border-white/15 rounded-full
                   text-white
-                  hover:bg-copper-500 hover:text-obsidian-950 hover:border-copper-500
+                  hover:bg-copper-500 hover:text-on-accent hover:border-copper-500
                   transition-all duration-300 ease-lux
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2
                 "
@@ -233,7 +233,7 @@ export function VehicleModal({ vehicle, onClose }: VehicleModalProps) {
                           className="absolute inset-0 opacity-55"
                           style={{
                             background:
-                              'radial-gradient(ellipse at 70% 40%, rgba(194,112,46,0.35) 0%, transparent 60%)',
+                              'radial-gradient(ellipse at 70% 40%, rgb(var(--accent-500) / 0.35) 0%, transparent 60%)',
                           }}
                         />
                         <div className="grain-overlay absolute inset-0 opacity-[0.12] mix-blend-overlay pointer-events-none" />
@@ -260,7 +260,7 @@ export function VehicleModal({ vehicle, onClose }: VehicleModalProps) {
                         {vehicle.category}
                       </span>
                       {vehicle.popular && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-copper-500 rounded-md text-[10px] font-bold uppercase tracking-[0.16em] text-obsidian-950 shadow-[0_4px_12px_rgba(194,112,46,0.35)]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-copper-500 rounded-md text-[10px] font-bold uppercase tracking-[0.16em] text-on-accent shadow-[0_4px_12px_rgb(var(--accent-500)_/_0.35)]">
                           <Sparkles size={10} strokeWidth={2.5} />
                           Popular
                         </span>
@@ -471,12 +471,12 @@ export function VehicleModal({ vehicle, onClose }: VehicleModalProps) {
 
                 <Link
                   href={`/quote?vehicle=${vehicle.id}`}
-                  className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-md overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+                  className="group relative flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-md overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
                   style={{
                     backgroundImage:
-                      'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                      'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                     boxShadow:
-                      '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                      '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                   }}
                 >
                   <span className="relative z-10">Reserve This Vehicle</span>

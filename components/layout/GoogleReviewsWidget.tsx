@@ -168,8 +168,8 @@ export function GoogleReviewsWidget() {
                   <motion.span
                     animate={{
                       boxShadow: [
-                        '0 0 0 0 rgba(194, 112, 46, 0.45)',
-                        '0 0 0 14px rgba(194, 112, 46, 0)',
+                        '0 0 0 0 rgb(var(--accent-500) / 0.45)',
+                        '0 0 0 14px rgb(var(--accent-500) / 0)',
                       ],
                     }}
                     transition={{
@@ -240,7 +240,7 @@ export function GoogleReviewsWidget() {
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'radial-gradient(ellipse at 20% 0%, rgba(194,112,46,0.14) 0%, transparent 60%)',
+                        'radial-gradient(ellipse at 20% 0%, rgb(var(--accent-500) / 0.14) 0%, transparent 60%)',
                     }}
                   />
                   <div className="grain-overlay absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none" />

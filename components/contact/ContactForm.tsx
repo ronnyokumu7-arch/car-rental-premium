@@ -373,12 +373,12 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+      className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-5 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
       style={{
         backgroundImage:
-          'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+          'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
         boxShadow:
-          '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+          '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
       }}
     >
       {pending ? (

@@ -316,7 +316,7 @@ export function StepReview({ request, breakdown }: StepReviewProps) {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 500px 300px at 90% 20%, rgba(194,112,46,0.14) 0%, transparent 60%)',
+                'radial-gradient(ellipse 500px 300px at 90% 20%, rgb(var(--accent-500) / 0.14) 0%, transparent 60%)',
             }}
           />
 

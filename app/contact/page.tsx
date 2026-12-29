@@ -46,7 +46,7 @@ export default function ContactPage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 900px 600px at 75% 25%, rgba(194,112,46,0.18) 0%, transparent 55%)',
+              'radial-gradient(ellipse 900px 600px at 75% 25%, rgb(var(--accent-500) / 0.18) 0%, transparent 55%)',
           }}
         />
         <div
@@ -159,12 +159,12 @@ export default function ContactPage() {
                   href={CONTACT.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
+                  className="group relative inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5"
                   style={{
                     backgroundImage:
-                      'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                      'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                     boxShadow:
-                      '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                      '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                   }}
                 >
                   <span className="relative z-10">Get directions</span>
@@ -218,7 +218,7 @@ export default function ContactPage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 700px 400px at 50% 50%, rgba(194,112,46,0.16) 0%, transparent 60%)',
+              'radial-gradient(ellipse 700px 400px at 50% 50%, rgb(var(--accent-500) / 0.16) 0%, transparent 60%)',
           }}
         />
 
@@ -263,16 +263,16 @@ export default function ContactPage() {
                   href={`tel:${phone.replace(/\s/g, '')}`}
                   className={
                     isPrimary
-                      ? 'group relative flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian-950 rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5'
+                      ? 'group relative flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-on-accent rounded-lg overflow-hidden transition-all duration-300 ease-lux hover:-translate-y-0.5'
                       : 'group flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white border border-white/20 rounded-lg hover:border-copper-400/70 hover:bg-white/[0.03] transition-all duration-300 ease-lux hover:-translate-y-0.5'
                   }
                   style={
                     isPrimary
                       ? {
                           backgroundImage:
-                            'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                            'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
                           boxShadow:
-                            '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                            '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
                         }
                       : undefined
                   }

@@ -5,6 +5,7 @@ import { Resend } from 'resend';
 import { BRAND } from '../../lib/constants';
 import { LOCATIONS } from '../../lib/locations';
 import { REQUEST_CAR_TYPES, REQUEST_SERVICES } from '../../lib/carRequest';
+import { ACCENT } from '@/lib/brand/palettes';
 
 /* ─────────────────────────────────────────────────────────────
    CAR REQUEST — server action for the hero booking box.
@@ -168,8 +169,8 @@ export async function submitCarRequest(
       subject: `Car request: ${d.service} · ${niceDate(d.pickupDate)} — ${d.name}`,
       html: `
         <div style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #0E0E10; background: #FCFBF8;">
-          <div style="height: 4px; background: linear-gradient(90deg, #D98A44, #C2702E, #A85A22); border-radius: 2px; margin-bottom: 32px;"></div>
-          <div style="border-left: 3px solid #C2702E; padding-left: 16px; margin-bottom: 28px;">
+          <div style="height: 4px; background: linear-gradient(90deg, ${ACCENT[400]}, ${ACCENT[500]}, ${ACCENT[600]}); border-radius: 2px; margin-bottom: 32px;"></div>
+          <div style="border-left: 3px solid ${ACCENT[500]}; padding-left: 16px; margin-bottom: 28px;">
             <h1 style="font-size: 22px; margin: 0 0 6px; color: #070708; font-weight: 600;">New car request</h1>
             <p style="font-size: 11px; color: #71717A; margin: 0; text-transform: uppercase; letter-spacing: 1.5px;">
               ${BRAND.fullName} · call back within 2 hours
@@ -183,7 +184,7 @@ export async function submitCarRequest(
                 <td style="padding: 12px 0; font-weight: 600; width: 130px; color: #3F3F46; font-size: 13px; border-bottom: 1px solid #EFEAE0;">${esc(k)}</td>
                 <td style="padding: 12px 0; font-size: 14px; border-bottom: 1px solid #EFEAE0;">${
                   k === 'Phone'
-                    ? `<a href="tel:${esc(v.replace(/\s/g, ''))}" style="color: #C2702E; text-decoration: none; font-weight: 500;">${esc(v)}</a>`
+                    ? `<a href="tel:${esc(v.replace(/\s/g, ''))}" style="color: ${ACCENT[500]}; text-decoration: none; font-weight: 500;">${esc(v)}</a>`
                     : esc(v)
                 }</td>
               </tr>`

@@ -46,7 +46,7 @@ export function SocialLinks({
               aria-hidden="true"
               className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-400 ease-lux pointer-events-none"
               style={{
-                boxShadow: '0 0 20px rgba(194,112,46,0.35)',
+                boxShadow: '0 0 20px rgb(var(--accent-500) / 0.35)',
               }}
             />
 

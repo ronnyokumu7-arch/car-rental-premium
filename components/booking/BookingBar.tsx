@@ -335,7 +335,7 @@ function ServiceTile({
           ${expanded ? 'w-6 h-6' : 'w-7 h-7'}
           ${
             active
-              ? 'bg-copper-500 text-obsidian-950'
+              ? 'bg-copper-500 text-on-accent'
               : 'bg-copper-500/[0.10] border border-copper-500/25 text-copper-600 group-hover:bg-copper-500/[0.15]'
           }
         `}

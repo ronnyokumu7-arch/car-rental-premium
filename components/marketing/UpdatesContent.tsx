@@ -46,7 +46,7 @@ export function UpdatesContent() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 900px 600px at 75% 25%, rgba(194,112,46,0.18) 0%, transparent 55%)',
+              'radial-gradient(ellipse 900px 600px at 75% 25%, rgb(var(--accent-500) / 0.18) 0%, transparent 55%)',
           }}
         />
         <div

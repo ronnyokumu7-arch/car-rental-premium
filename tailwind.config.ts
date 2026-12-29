@@ -1,4 +1,11 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
+import { SHADES, accentVariables } from './lib/brand/palettes';
+
+// Every accent shade reads its CSS variable, so opacity modifiers (copper-500/30) still work.
+const accentColors = Object.fromEntries(
+  SHADES.map((shade) => [shade, `rgb(var(--accent-${shade}) / <alpha-value>)`]),
+);
 
 const config: Config = {
   darkMode: 'class',
@@ -31,20 +38,12 @@ const config: Config = {
           950: '#070708',
         },
 
-        /* ───────── Accent: Copper (warm, metallic, jewelry-grade) ───────── */
-        copper: {
-          50:  '#FBF3EC',
-          100: '#F6E2CF',
-          200: '#EDC39B',
-          300: '#E3A468',
-          400: '#D98A44',
-          500: '#C2702E', // primary CTA
-          600: '#A85A22',
-          700: '#87461B',
-          800: '#653415',
-          900: '#472410',
-          950: '#29140A',
-        },
+        /* ───────── Accent: from lib/brand/palettes.ts (ACTIVE_PALETTE) ─────────
+           `copper-*` keeps its name so switching palettes never touches pages;
+           `accent-*` is the same colour under its real name for new code. */
+        copper: accentColors,
+        accent: accentColors,
+        'on-accent': 'rgb(var(--on-accent) / <alpha-value>)',
 
         /* ───────── Secondary: Ivory / linen surfaces ───────── */
         ivory: {
@@ -97,14 +96,14 @@ const config: Config = {
         'card':      '0 1px 2px rgba(14,14,16,0.04), 0 4px 12px rgba(14,14,16,0.04)',
         'elevated':  '0 2px 4px rgba(14,14,16,0.05), 0 12px 32px rgba(14,14,16,0.08)',
         'luxe':      '0 8px 24px rgba(14,14,16,0.08), 0 32px 64px rgba(14,14,16,0.10)',
-        'copper-glow':'0 8px 32px rgba(194,112,46,0.28)',
+        'copper-glow':'0 8px 32px rgb(var(--accent-500) / 0.28)',
         'inner-line':'inset 0 1px 0 rgba(255,255,255,0.06)',
       },
 
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-luxe':   'linear-gradient(135deg, #0E0E10 0%, #27272A 100%)',
-        'gradient-copper': 'linear-gradient(135deg, #D98A44 0%, #C2702E 50%, #A85A22 100%)',
+        'gradient-copper': 'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 50%, rgb(var(--cta-to)) 100%)',
         'gradient-ivory':  'linear-gradient(180deg, #FCFBF8 0%, #F7F4EE 100%)',
         'sheen':           'linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%)',
       },
@@ -153,6 +152,8 @@ const config: Config = {
   plugins: [
     require('@tailwindcss/typography'),
     require('tailwindcss-animate'),
+    // The active palette's colours as CSS variables on :root.
+    plugin(({ addBase }) => addBase({ ':root': accentVariables() })),
   ],
 };
 export default config;

@@ -50,7 +50,7 @@ export function ContactInfo() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse at 90% 20%, rgba(194,112,46,0.18) 0%, transparent 60%)',
+              'radial-gradient(ellipse at 90% 20%, rgb(var(--accent-500) / 0.18) 0%, transparent 60%)',
           }}
         />
 
@@ -82,7 +82,7 @@ export function ContactInfo() {
         {/* Arrow */}
         <span
           aria-hidden="true"
-          className="relative shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-white/15 text-white/60 transition-all duration-400 ease-lux group-hover:bg-copper-500 group-hover:text-obsidian-950 group-hover:border-copper-500 group-hover:rotate-45"
+          className="relative shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-white/15 text-white/60 transition-all duration-400 ease-lux group-hover:bg-copper-500 group-hover:text-on-accent group-hover:border-copper-500 group-hover:rotate-45"
         >
           <ArrowUpRight size={14} strokeWidth={2.5} />
         </span>

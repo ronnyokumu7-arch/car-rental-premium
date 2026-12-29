@@ -290,7 +290,7 @@ function DeliveryOption({
           transition-all duration-300 ease-lux
           ${
             active
-              ? 'bg-copper-500 text-obsidian-950'
+              ? 'bg-copper-500 text-on-accent'
               : 'bg-copper-500/[0.10] border border-copper-500/25 text-copper-600'
           }
         `}
@@ -321,7 +321,7 @@ function DeliveryOption({
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-copper-500 text-obsidian-950"
+          className="shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-copper-500 text-on-accent"
           aria-hidden="true"
         >
           <span className="text-[10px] font-bold">✓</span>

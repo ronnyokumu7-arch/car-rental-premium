@@ -222,7 +222,7 @@ export function SubmitButton({
         disabled:cursor-not-allowed
         ${
           ready
-            ? 'text-obsidian-950 hover:-translate-y-0.5'
+            ? 'text-on-accent hover:-translate-y-0.5'
             : 'text-ink-subtle bg-surface border border-border'
         }
       `}
@@ -230,9 +230,9 @@ export function SubmitButton({
         ready
           ? {
               backgroundImage:
-                'linear-gradient(135deg, #E3A468 0%, #D98A44 45%, #C2702E 100%)',
+                'linear-gradient(135deg, rgb(var(--cta-from)) 0%, rgb(var(--cta-mid)) 45%, rgb(var(--cta-to)) 100%)',
               boxShadow:
-                '0 1px 2px rgba(168,90,34,0.20), 0 8px 24px rgba(194,112,46,0.28)',
+                '0 1px 2px rgb(var(--accent-600) / 0.20), 0 8px 24px rgb(var(--accent-500) / 0.28)',
             }
           : undefined
       }
