@@ -50,9 +50,16 @@
     --ring:            rgb(var(--accent-400) / 0.45);
   }
 
+  /* No global smooth scrolling: it turned the browser's own small
+     "keep the field in view" scrolls into visible slides. Code that
+     wants a glide asks for it (behavior: 'smooth'). */
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Taps act at once and are never read as a double-tap zoom */
+  a, button, input, select, textarea, label, summary, [role='button'] {
+    touch-action: manipulation;
   }
 
   body {
@@ -291,7 +298,9 @@
     height: 46px;
     padding: 0 14px;
     font-family: var(--font-inter), system-ui, sans-serif;
-    font-size: 0.875rem;
+    /* 16px on phones: iPhones zoom the whole page when a field's
+       text is smaller, which made the page jump on every tap. */
+    font-size: 16px;
     color: var(--ink);
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -307,6 +316,10 @@
 
   .dark .booking-input {
     color-scheme: dark;
+  }
+  /* Mouse and trackpad screens keep the finer 14px; touch screens stay at 16px */
+  @media (pointer: fine) {
+    .booking-input { font-size: 0.875rem; }
   }
 
   .booking-input:focus {

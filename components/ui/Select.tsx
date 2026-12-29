@@ -12,6 +12,7 @@ import {
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useScrollLock } from '../../lib/useScrollLock';
 
 /* ─────────────────────────────────────────────────────────────
    SELECT
@@ -143,7 +144,7 @@ export function Select({
   const closeMenu = useCallback(() => {
     setOpen(false);
     setActiveIndex(-1);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: true });
   }, []);
 
   /* ── Commit — with a brief copper pulse on the trigger ── */
@@ -154,7 +155,7 @@ export function Select({
       setActiveIndex(-1);
       setJustChanged(true);
       window.setTimeout(() => setJustChanged(false), 500);
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     },
     [onChange]
   );
@@ -176,15 +177,8 @@ export function Select({
       document.removeEventListener('pointerdown', onPointerDown);
   }, [open, closeMenu]);
 
-  /* ── Lock body scroll while mobile sheet is open ── */
-  useEffect(() => {
-    if (!open || !isMobile) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open, isMobile]);
+  /* ── Keep the page still while the phone sheet is open ── */
+  useScrollLock(open && isMobile);
 
   /* ── Scroll active option into view ── */
   useEffect(() => {
@@ -397,6 +391,17 @@ export function Select({
   );
 }
 
+/** Where the desktop list goes: 6px under its field, in page coordinates. */
+function menuPosition(trigger: HTMLElement | null) {
+  const rect = trigger?.getBoundingClientRect();
+  if (!rect) return { top: 0, left: 0, width: 0 };
+  return {
+    top: rect.bottom + window.scrollY + 6,
+    left: rect.left + window.scrollX,
+    width: rect.width,
+  };
+}
+
 /* ─────────────────────────────────────────────────────────────
    DESKTOP MENU
    ───────────────────────────────────────────────────────────── */
@@ -423,18 +428,12 @@ function DesktopMenu({
   setActiveIndex: (i: number) => void;
   onCommit: (v: string) => void;
 }) {
-  const [position, setPosition] = useState({ top: 0, left: 0, width: 0 });
+  /* Measured before the first frame, so the list never shows up at the
+     top of the page and then flies down to its field. */
+  const [position, setPosition] = useState(() => menuPosition(triggerRef.current));
 
   useEffect(() => {
-    const update = () => {
-      const rect = triggerRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      setPosition({
-        top: rect.bottom + window.scrollY + 6,
-        left: rect.left + window.scrollX,
-        width: rect.width,
-      });
-    };
+    const update = () => setPosition(menuPosition(triggerRef.current));
     update();
     window.addEventListener('resize', update);
     window.addEventListener('scroll', update, true);
@@ -583,7 +582,7 @@ function MobileSheet({
         </div>
 
         {/* Scrollable options */}
-        <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <OptionList
             listboxId={listboxId}
             listRef={listRef}
@@ -643,7 +642,7 @@ function OptionList({
       role="listbox"
       className={`
         py-2
-        max-h-[320px] overflow-y-auto scrollbar-hide
+        max-h-[320px] overflow-y-auto overscroll-contain scrollbar-hide
         ${mobile ? 'pb-8' : ''}
       `}
     >

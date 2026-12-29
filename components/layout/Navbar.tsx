@@ -6,6 +6,7 @@ import { Wordmark } from '../ui/Wordmark';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '@/lib/constants';
+import { useScrollLock } from '../../lib/useScrollLock';
 
 /* ─────────────────────────────────────────────────────────────
    NAVBAR
@@ -62,6 +63,16 @@ export function Navbar() {
         return;
       }
 
+      /* Typing: the browser scrolls the field into view as the keyboard
+         opens. That isn't the visitor scrolling, so leave the bar alone. */
+      const typing = document.activeElement?.matches(
+        'input, textarea, select, [contenteditable="true"]'
+      );
+      if (typing) {
+        lastScrollY.current = y;
+        return;
+      }
+
       /* Near the top — always show */
       if (y < HERO_THRESHOLD) {
         if (hidden) setHidden(false);
@@ -88,15 +99,8 @@ export function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
-  /* ── Lock body scroll while drawer is open ── */
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const original = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = original;
-    };
-  }, [mobileOpen]);
+  /* ── Keep the page still while the drawer is open ── */
+  useScrollLock(mobileOpen);
 
   /* ── Close drawer on Escape ── */
   useEffect(() => {
@@ -237,7 +241,7 @@ export function Navbar() {
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="flex flex-col h-full pt-24 pb-8 px-8 overflow-y-auto">
+        <div className="flex flex-col h-full pt-24 pb-8 px-8 overflow-y-auto overscroll-contain">
           <ul className="space-y-1">
             {NAV_LINKS.map((link, i) => {
               const isActive =

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { type Vehicle, formatPrice } from '../../lib/vehicles';
+import { useScrollLock } from '../../lib/useScrollLock';
 
 /* ─────────────────────────────────────────────────────────────
    VEHICLE MODAL
@@ -59,16 +60,12 @@ export function VehicleModal({ vehicle, onClose }: VehicleModalProps) {
     if (vehicle) setDetailsExpanded(false);
   }, [vehicle]);
 
-  /* ── Lock body scroll + set modal-open flag ── */
+  /* ── Keep the page still + set modal-open flag ── */
+  useScrollLock(!!vehicle);
   useEffect(() => {
     if (!vehicle) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     document.body.dataset.modalOpen = 'true';
-
     return () => {
-      document.body.style.overflow = prevOverflow;
       delete document.body.dataset.modalOpen;
     };
   }, [vehicle]);
@@ -91,12 +88,12 @@ export function VehicleModal({ vehicle, onClose }: VehicleModalProps) {
     const previouslyFocused = document.activeElement as HTMLElement | null;
 
     const focusTimer = window.setTimeout(() => {
-      closeButtonRef.current?.focus();
+      closeButtonRef.current?.focus({ preventScroll: true });
     }, 80);
 
     return () => {
       window.clearTimeout(focusTimer);
-      previouslyFocused?.focus?.();
+      previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [vehicle]);
 

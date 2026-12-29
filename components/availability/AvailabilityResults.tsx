@@ -6,6 +6,7 @@ import { ArrowRight, CalendarClock, CarFront, Cog, Fuel, UserRound, Users, X } f
 import { dateTimeLabel, kes, shortDate, type Search } from '../../lib/availabilitySearch';
 import type { AvailabilityState } from '../../lib/rentalGarage';
 import { RequestDetailsForm, type ChosenCar, type SendRequest } from './RequestDetailsForm';
+import { useScrollLock } from '../../lib/useScrollLock';
 
 /* ─────────────────────────────────────────────────────────────
    AVAILABILITY RESULTS — one card per make + model + seats.
@@ -223,15 +224,11 @@ function RequestSheet({
   onClose: () => void;
   send: SendRequest;
 }) {
+  useScrollLock(true);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    const before = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = before;
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
   const booked = item.state === 'fully_booked';
@@ -244,7 +241,7 @@ function RequestSheet({
   return (
     <div className="fixed inset-0 z-[300] flex items-end lg:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="request-sheet-title">
       <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-obsidian-950/60 backdrop-blur-sm cursor-default" />
-      <div className="relative w-full lg:max-w-xl max-h-[92svh] overflow-y-auto bg-surface rounded-t-3xl lg:rounded-2xl shadow-[0_32px_80px_rgba(0,0,0,0.35)]">
+      <div className="relative w-full lg:max-w-xl max-h-[92svh] overflow-y-auto overscroll-contain bg-surface rounded-t-3xl lg:rounded-2xl shadow-[0_32px_80px_rgba(0,0,0,0.35)]">
         <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-copper-300 via-copper-500 to-copper-700" aria-hidden="true" />
         <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-7 pb-5 border-b border-border">
           <div className="min-w-0">
@@ -280,7 +277,8 @@ function RequestSheet({
           </button>
         </div>
         <div className="px-6 sm:px-8 py-6">
-          <RequestDetailsForm search={search} car={car} send={send} focusFirst />
+          {/* Computers jump straight to the name box; phones don't, or the keyboard would cover the sheet */}
+          <RequestDetailsForm search={search} car={car} send={send} focusFirst={window.matchMedia('(pointer: fine)').matches} />
         </div>
       </div>
     </div>
