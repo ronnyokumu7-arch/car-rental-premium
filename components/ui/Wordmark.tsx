@@ -37,7 +37,7 @@ export function Wordmark({ tone = 'dark', className = '' }: WordmarkProps) {
           <svg
             viewBox="0 0 20 20"
             aria-hidden="true"
-            className="absolute left-1/2 top-[0.13em] w-[0.25em] h-[0.25em] -translate-x-[10%] transition-transform duration-1000 ease-lux group-hover:rotate-[360deg]"
+            className="absolute left-1/2 top-[0.085em] w-[0.25em] h-[0.25em] -translate-x-[10%] transition-transform duration-1000 ease-lux group-hover:rotate-[360deg]"
           >
             <circle
               cx="10"
